@@ -1,0 +1,1081 @@
+
+<!doctype html>
+<html lang="en">
+<head><script data-od-sandbox-shim>(function(){
+  function makeStore(){
+    var data = {};
+    var api = {
+      getItem: function(k){ return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+      setItem: function(k, v){ data[k] = String(v); },
+      removeItem: function(k){ delete data[k]; },
+      clear: function(){ data = {}; },
+      key: function(i){ return Object.keys(data)[i] || null; }
+    };
+    Object.defineProperty(api, 'length', { get: function(){ return Object.keys(data).length; } });
+    return api;
+  }
+  function tryShim(name){
+    var works = false;
+    try { works = !!window[name] && typeof window[name].getItem === 'function'; void window[name].length; }
+    catch (_) { works = false; }
+    if (works) return;
+    try { Object.defineProperty(window, name, { configurable: true, value: makeStore() }); }
+    catch (_) { try { window[name] = makeStore(); } catch (__) {} }
+  }
+  tryShim('localStorage');
+  tryShim('sessionStorage');
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InMotion Hosting — A History in Motion</title>
+<style>
+/* ── InMotion Brand Tokens ─────────────────────────────────────── */
+:root {
+  --im-navy:    #1a2b5e;
+  --im-blue:    #0073e6;
+  --im-sky:     #3399ff;
+  --im-green:   #00b359;
+  --im-orange:  #f5a623;
+  --im-white:   #ffffff;
+  --im-offwhite:#f0f4ff;
+  --im-gray:    #6b7a99;
+  --im-dark:    #0d1a3a;
+  --font-pixel: 'Courier New', Courier, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--im-dark); }
+
+/* ── Stage ─────────────────────────────────────────────────────── */
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--font-pixel);
+  image-rendering: pixelated;
+}
+
+/* ── Sky ────────────────────────────────────────────────────────── */
+#sky {
+  position: absolute;
+  inset: 0;
+  height: 70%;
+  transition: background 1.8s ease;
+}
+
+/* ── Stars ──────────────────────────────────────────────────────── */
+#stars {
+  position: absolute;
+  inset: 0;
+  height: 65%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+
+/* ── Ground ─────────────────────────────────────────────────────── */
+#ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 30%;
+  display: flex;
+  flex-direction: column;
+}
+#ground-top {
+  height: 16px;
+  background: repeating-linear-gradient(90deg,#2d5a1b 0px,#2d5a1b 16px,#3a7023 16px,#3a7023 32px);
+  transition: background 1.5s;
+}
+#ground-body { flex: 1; background: #5c3d1e; border-top: 4px solid #7a5230; }
+
+/* ── Scrolling ground strip ─────────────────────────────────────── */
+#ground-scroll {
+  position: absolute;
+  bottom: 30%;
+  left: 0;
+  width: 200%;
+  height: 16px;
+  background: repeating-linear-gradient(90deg,#2d5a1b 0px,#2d5a1b 16px,#3a7023 16px,#3a7023 32px);
+  animation: groundScroll 2.8s linear infinite;
+  transition: background 1.5s;
+}
+@keyframes groundScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── Clouds ─────────────────────────────────────────────────────── */
+#clouds {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  width: 300%;
+  height: 55%;
+  pointer-events: none;
+  animation: cloudsScroll 50s linear infinite;
+}
+@keyframes cloudsScroll { from { transform: translateX(0); } to { transform: translateX(-33.33%); } }
+.cloud {
+  position: absolute;
+  background: rgba(255,255,255,0.82);
+  image-rendering: pixelated;
+}
+.cloud-a { width: 64px; height: 32px; clip-path: polygon(16px 32px,0 32px,0 16px,16px 16px,16px 0,48px 0,48px 16px,64px 16px,64px 32px); }
+.cloud-b { width: 48px; height: 24px; clip-path: polygon(8px 24px,0 24px,0 16px,8px 16px,8px 0,40px 0,40px 16px,48px 16px,48px 24px); }
+.cloud-c { width: 80px; height: 40px; clip-path: polygon(20px 40px,0 40px,0 20px,20px 20px,20px 0,60px 0,60px 20px,80px 20px,80px 40px); }
+
+/* ── Mountains ──────────────────────────────────────────────────── */
+#mountains {
+  position: absolute;
+  bottom: 30%;
+  left: 0; width: 100%; height: 160px;
+  pointer-events: none;
+}
+.mountain {
+  position: absolute;
+  bottom: 0;
+  width: 0; height: 0;
+  border-style: solid;
+}
+
+/* ── Props ──────────────────────────────────────────────────────── */
+#props {
+  position: absolute;
+  bottom: 30%;
+  left: 0; width: 100%; height: 240px;
+  pointer-events: none;
+}
+
+/* ── TUX SVG ────────────────────────────────────────────────────── */
+#tux-container {
+  position: absolute;
+  bottom: calc(30% + 16px);
+  left: 14%;
+  width: 48px; height: 64px;
+  z-index: 20;
+  image-rendering: pixelated;
+}
+#tux-svg { width: 48px; height: 64px; image-rendering: pixelated; }
+
+/* ── Text Panel ─────────────────────────────────────────────────── */
+#text-panel {
+  position: absolute;
+  top: 5%;
+  right: 3%;
+  width: clamp(260px, 36%, 460px);
+  background: rgba(8, 16, 52, 0.93);
+  border: 3px solid var(--im-blue);
+  padding: 18px 22px 16px;
+  z-index: 30;
+  box-shadow: 4px 4px 0 rgba(0,115,230,0.25), 0 0 32px rgba(0,115,230,0.12);
+}
+#text-panel::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 8px; right: 8px; height: 3px;
+  background: linear-gradient(90deg, var(--im-blue), var(--im-sky), var(--im-green));
+}
+#panel-year {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--im-sky);
+  margin-bottom: 5px;
+}
+#panel-title {
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--im-white);
+  line-height: 1.2;
+  margin-bottom: 11px;
+  text-shadow: 2px 2px 0 var(--im-navy);
+}
+#panel-body {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: #b8c8e8;
+  line-height: 1.75;
+  min-height: 80px;
+}
+.cursor {
+  display: inline-block;
+  width: 7px; height: 12px;
+  background: var(--im-sky);
+  vertical-align: text-bottom;
+  animation: blink 0.7s step-end infinite;
+  margin-left: 1px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Progress dots */
+#progress-dots { display: flex; gap: 7px; margin-top: 13px; align-items: center; flex-wrap: wrap; }
+.dot {
+  width: 8px; height: 8px;
+  background: var(--im-gray);
+  border: 1px solid var(--im-blue);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.dot.active { background: var(--im-blue); }
+.dot.done   { background: var(--im-green); }
+
+/* ── Scene counter ──────────────────────────────────────────────── */
+#scene-counter {
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.12em;
+  z-index: 25;
+}
+
+/* ── Nav ────────────────────────────────────────────────────────── */
+#nav {
+  position: absolute;
+  bottom: 3%;
+  right: 3%;
+  display: flex; gap: 8px;
+  z-index: 40;
+}
+.nav-btn {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  background: var(--im-navy);
+  color: var(--im-sky);
+  border: 2px solid var(--im-blue);
+  padding: 6px 13px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-btn:hover { background: var(--im-blue); color: #fff; }
+
+/* ── Progress bar ───────────────────────────────────────────────── */
+#progress-bar-track {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  z-index: 50;
+}
+#progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--im-blue), var(--im-green));
+  width: 0%;
+}
+
+/* ── HANAFUDA OVERLAY ───────────────────────────────────────────── */
+#hanafuda-overlay {
+  position: fixed; inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(0,0,0,0.55);
+  transition: opacity 0.2s;
+}
+#hanafuda-card {
+  width: min(260px, 48vw);
+  height: min(390px, 72vw);
+  background: #c8a850;
+  border: 6px solid #8b6914;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 0 80px rgba(0,0,0,0.9), 0 0 140px rgba(200,168,80,0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+}
+#hanafuda-card.flip-in  { animation: cardFlipIn  0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+#hanafuda-card.flip-out { animation: cardFlipOut 0.42s ease-in forwards; }
+@keyframes cardFlipIn  { from { transform: rotateY(90deg) scale(0.5); opacity: 0; } to { transform: rotateY(0deg) scale(1); opacity: 1; } }
+@keyframes cardFlipOut { from { transform: rotateY(0deg) scale(1); opacity: 1; } to { transform: rotateY(-90deg) scale(0.5); opacity: 0; } }
+
+/* Card inner decorative border */
+#hanafuda-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.hf-month-label {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  text-align: center;
+}
+.hf-art {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+  margin: 4px 0;
+}
+.hf-year-badge {
+  font-family: var(--font-pixel);
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  text-align: center;
+}
+.hf-title-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  padding: 0 8px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+/* ── Petals ─────────────────────────────────────────────────────── */
+.petal {
+  position: fixed;
+  border-radius: 50% 0 50% 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 95;
+  animation: petalFall 2.5s ease-in forwards;
+}
+@keyframes petalFall {
+  0%   { opacity: 0.9; transform: translateY(-30px) rotate(0deg); }
+  100% { opacity: 0;   transform: translateY(160px) rotate(200deg); }
+}
+
+/* ── Logo bar ───────────────────────────────────────────────────── */
+#logo-bar {
+  position: absolute;
+  top: 0; left: 0;
+  padding: 9px 15px;
+  z-index: 30;
+  background: rgba(8,16,52,0.75);
+  border-bottom: 2px solid var(--im-blue);
+  border-right: 2px solid var(--im-blue);
+}
+#logo-text {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--im-white);
+  letter-spacing: 0.06em;
+}
+#logo-text span { color: var(--im-sky); }
+#logo-sub {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--im-gray);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── Sky themes ─────────────────────────────────────────────────── */
+.sky-dawn    { background: linear-gradient(180deg,#1a0a2e 0%,#3d1a5e 40%,#f5a623 100%); }
+.sky-morning { background: linear-gradient(180deg,#0d2060 0%,#1a4090 50%,#5599cc 100%); }
+.sky-day     { background: linear-gradient(180deg,#0a2a6e 0%,#1a4aae 60%,#3399ff 100%); }
+.sky-bright  { background: linear-gradient(180deg,#0d3080 0%,#2060c0 60%,#66aaff 100%); }
+.sky-sunset  { background: linear-gradient(180deg,#1a1060 0%,#4a2080 50%,#c05030 100%); }
+.sky-dusk    { background: linear-gradient(180deg,#0a0a1e 0%,#1a1050 60%,#3a2080 100%); }
+.sky-night   { background: linear-gradient(180deg,#050510 0%,#0a0a2a 60%,#1a1060 100%); }
+.sky-future  { background: linear-gradient(180deg,#0a1a40 0%,#0055bb 60%,#0073e6 100%); }
+
+/* ── Scanlines + pixel grid ─────────────────────────────────────── */
+#scanlines {
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);
+  pointer-events: none; z-index: 200;
+}
+#pixelgrid {
+  position: fixed; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);
+  background-size: 4px 4px;
+  pointer-events: none; z-index: 199;
+}
+
+/* ── Flash ──────────────────────────────────────────────────────── */
+#flash {
+  position: fixed; inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 90;
+  transition: opacity 0.08s;
+}
+
+/* ── Props ──────────────────────────────────────────────────────── */
+.prop { position: absolute; bottom: 0; image-rendering: pixelated; }
+
+/* Tree */
+.tree { width: 32px; height: 68px; }
+.tree-trunk { position: absolute; bottom: 0; left: 10px; width: 12px; height: 26px; background: #5c3d1e; border: 2px solid #3d2810; }
+.tree-top { position: absolute; bottom: 22px; left: 0; width: 32px; height: 50px; background: #2d5a1b; clip-path: polygon(50% 0%,0% 100%,100% 100%); }
+.tree-top::before { content: ''; position: absolute; bottom: -10px; left: 4px; width: 24px; height: 38px; background: #3a7023; clip-path: polygon(50% 0%,0% 100%,100% 100%); }
+
+/* Server rack */
+.server-rack { width: 56px; height: 110px; background: #1e2d50; border: 3px solid #2e3f6e; }
+.server-rack::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 5px; right: 5px; height: 8px;
+  background: #0d1a3a;
+  box-shadow:
+    0 10px 0 #0d1a3a, 0 12px 0 #00b359,
+    0 22px 0 #0d1a3a, 0 24px 0 #0073e6,
+    0 34px 0 #0d1a3a, 0 36px 0 #f5a623,
+    0 46px 0 #0d1a3a, 0 48px 0 #00b359,
+    0 58px 0 #0d1a3a, 0 60px 0 #0073e6;
+}
+.server-rack::after { content: 'SRV'; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); font-family: var(--font-pixel); font-size: 6px; color: #3399ff; letter-spacing: 0.1em; }
+
+/* Data center */
+.datacenter { width: 128px; height: 170px; background: #1a2a4e; border: 3px solid #2a3f6e; }
+.datacenter::before { content: 'DATA CENTER'; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); font-family: var(--font-pixel); font-size: 6px; color: #3399ff; letter-spacing: 0.06em; white-space: nowrap; }
+.dc-windows { position: absolute; top: 26px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.dc-win { height: 11px; background: #0073e6; border: 1px solid #3399ff; animation: dcBlink 2.5s step-end infinite; }
+.dc-win:nth-child(2n) { animation-delay: 0.6s; }
+.dc-win:nth-child(3n) { animation-delay: 1.2s; }
+@keyframes dcBlink { 92% { background: #0073e6; } 96% { background: #00b359; } 100% { background: #0073e6; } }
+
+/* cPanel terminal */
+.cpanel-terminal { width: 120px; height: 88px; background: #070c14; border: 3px solid var(--im-blue); }
+.cpanel-terminal::before { content: '$ cpanel --init\A> Connecting...\A> Auth OK\A> Hosting LIVE'; font-family: var(--font-pixel); font-size: 7px; color: #00ff88; white-space: pre; position: absolute; top: 7px; left: 7px; line-height: 1.6; }
+.cpanel-terminal::after { content: 'cPANEL'; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); font-family: var(--font-pixel); font-size: 7px; color: var(--im-blue); letter-spacing: 0.12em; }
+
+/* Trophy */
+.trophy-wrap { position: absolute; bottom: 0; right: 16%; width: 56px; height: 88px; }
+.trophy-cup { width: 40px; height: 40px; background: #f5a623; border: 3px solid #c8840a; border-radius: 50% 50% 20% 20%; position: absolute; top: 0; left: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.trophy-stem { width: 8px; height: 22px; background: #c8840a; position: absolute; top: 36px; left: 24px; }
+.trophy-base { width: 48px; height: 10px; background: #f5a623; border: 2px solid #c8840a; position: absolute; bottom: 0; left: 4px; }
+
+/* BoldGrid sign */
+.boldgrid-sign { width: 100px; height: 68px; background: var(--im-navy); border: 3px solid var(--im-blue); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; }
+.boldgrid-sign .bg-bold { font-family: var(--font-pixel); font-size: 16px; font-weight: bold; color: var(--im-orange); letter-spacing: 0.05em; }
+.boldgrid-sign .bg-grid { font-family: var(--font-pixel); font-size: 16px; font-weight: bold; color: var(--im-white); letter-spacing: 0.05em; }
+
+/* Globe */
+.globe-wrap { position: absolute; bottom: 28px; right: 13%; width: 88px; height: 88px; background: radial-gradient(circle at 35% 35%,#3399ff,#0073e6 50%,#1a2b5e); border: 4px solid #0073e6; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+
+/* Rocket */
+.rocket-wrap { position: absolute; bottom: 20px; right: 24%; animation: rocketFloat 2s ease-in-out infinite alternate; }
+@keyframes rocketFloat { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+.rocket-body { width: 22px; height: 44px; background: linear-gradient(180deg,#eef3ff,#c8d8ff); border: 2px solid #aac; border-radius: 40% 40% 0 0; position: relative; }
+.rocket-nose { position: absolute; top: -18px; left: 1px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 18px solid var(--im-blue); }
+.rocket-window { position: absolute; top: 10px; left: 6px; width: 10px; height: 10px; background: var(--im-sky); border: 2px solid var(--im-navy); border-radius: 50%; }
+.rocket-fin-l { position: absolute; bottom: 0; left: -9px; width: 0; height: 0; border-right: 10px solid var(--im-navy); border-top: 14px solid transparent; }
+.rocket-fin-r { position: absolute; bottom: 0; right: -9px; width: 0; height: 0; border-left: 10px solid var(--im-navy); border-top: 14px solid transparent; }
+.rocket-flame { position: absolute; bottom: -18px; left: 5px; width: 12px; height: 22px; background: linear-gradient(180deg,#f5a623,#ff4400,transparent); clip-path: polygon(0 0,100% 0,50% 100%); animation: flicker 0.12s step-end infinite; }
+@keyframes flicker { 0% { transform: scaleX(1); } 50% { transform: scaleX(0.8); } 100% { transform: scaleX(1.1); } }
+
+/* WP badge */
+.wp-badge { position: absolute; bottom: 16px; right: 14%; width: 84px; height: 84px; background: #21759b; border: 4px solid #135e7a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-pixel); font-size: 28px; font-weight: bold; color: #fff; }
+
+/* Building */
+.building { position: absolute; bottom: 0; background: #1a2b5e; border: 2px solid #2a3f6e; }
+.b-windows { position: absolute; top: 10px; left: 6px; right: 6px; display: grid; gap: 4px; }
+.bw { height: 8px; background: #0073e6; }
+.bw.off { background: #0d1a3a; }
+
+/* Ribbon */
+.ribbon { position: absolute; font-family: var(--font-pixel); font-size: 8px; background: var(--im-orange); color: #1a2b5e; padding: 3px 12px 3px 10px; letter-spacing: 0.08em; }
+.ribbon::after { content: ''; position: absolute; right: -7px; top: 0; width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 7px solid var(--im-orange); }
+
+/* Award stars */
+.award-star { position: absolute; font-size: 22px; animation: starOrbit 5s linear infinite; transform-origin: center; }
+@keyframes starOrbit { from { transform: rotate(0deg) translateX(30px); } to { transform: rotate(360deg) translateX(30px); } }
+
+/* Prop entrance */
+.prop-enter { animation: propSlideIn 0.65s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+@keyframes propSlideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="scanlines"></div>
+  <div id="pixelgrid"></div>
+  <div id="flash"></div>
+
+  <div id="sky" class="sky-dawn"></div>
+  <div id="stars"></div>
+
+  <div id="clouds"></div>
+  <div id="mountains"></div>
+  <div id="props"></div>
+
+  <div id="ground-scroll"></div>
+  <div id="ground">
+    <div id="ground-top"></div>
+    <div id="ground-body"></div>
+  </div>
+
+  <!-- Tux Penguin SVG pixel art -->
+  <div id="tux-container">
+    <svg id="tux-svg" viewBox="0 0 12 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+      <!-- Head -->
+      <rect x="3" y="0" width="6" height="1" fill="#111"/>
+      <rect x="2" y="1" width="8" height="1" fill="#111"/>
+      <!-- Eyes row -->
+      <rect x="2" y="2" width="1" height="1" fill="#111"/>
+      <rect x="3" y="2" width="1" height="1" fill="#f0f0f0"/>
+      <rect x="4" y="2" width="1" height="1" fill="#111"/>
+      <rect x="5" y="2" width="2" height="1" fill="#111"/>
+      <rect x="7" y="2" width="1" height="1" fill="#111"/>
+      <rect x="8" y="2" width="1" height="1" fill="#f0f0f0"/>
+      <rect x="9" y="2" width="1" height="1" fill="#111"/>
+      <!-- Beak -->
+      <rect x="2" y="3" width="3" height="1" fill="#111"/>
+      <rect x="5" y="3" width="2" height="1" fill="#f5c518"/>
+      <rect x="7" y="3" width="3" height="1" fill="#111"/>
+      <rect x="2" y="4" width="3" height="1" fill="#111"/>
+      <rect x="5" y="4" width="2" height="1" fill="#e8a000"/>
+      <rect x="7" y="4" width="3" height="1" fill="#111"/>
+      <!-- Chest / belly white -->
+      <rect x="1" y="5" width="10" height="1" fill="#111"/>
+      <rect x="4" y="5" width="4" height="1" fill="#fff"/>
+      <rect x="1" y="6" width="2" height="1" fill="#111"/>
+      <rect x="3" y="6" width="6" height="1" fill="#fff"/>
+      <rect x="9" y="6" width="2" height="1" fill="#111"/>
+      <rect x="0" y="7" width="3" height="1" fill="#111"/>
+      <rect x="3" y="7" width="6" height="1" fill="#fff"/>
+      <rect x="9" y="7" width="3" height="1" fill="#111"/>
+      <rect x="0" y="8" width="3" height="1" fill="#111"/>
+      <rect x="3" y="8" width="6" height="1" fill="#fff"/>
+      <rect x="9" y="8" width="3" height="1" fill="#111"/>
+      <rect x="0" y="9" width="3" height="1" fill="#111"/>
+      <rect x="3" y="9" width="6" height="1" fill="#fff"/>
+      <rect x="9" y="9" width="3" height="1" fill="#111"/>
+      <rect x="0" y="10" width="3" height="1" fill="#111"/>
+      <rect x="3" y="10" width="6" height="1" fill="#fff"/>
+      <rect x="9" y="10" width="3" height="1" fill="#111"/>
+      <!-- Lower body -->
+      <rect x="0" y="11" width="12" height="1" fill="#111"/>
+      <rect x="4" y="11" width="4" height="1" fill="#fff"/>
+      <!-- Legs -->
+      <rect x="1" y="12" width="10" height="1" fill="#111"/>
+      <rect x="4" y="12" width="1" height="1" fill="#fff"/>
+      <rect x="7" y="12" width="1" height="1" fill="#fff"/>
+      <!-- Feet -->
+      <rect x="2" y="13" width="3" height="1" fill="#111"/>
+      <rect x="4" y="13" width="1" height="1" fill="#f5c518"/>
+      <rect x="5" y="13" width="2" height="1" fill="#111"/>
+      <rect x="7" y="13" width="1" height="1" fill="#f5c518"/>
+      <rect x="8" y="13" width="2" height="1" fill="#111"/>
+      <rect x="2" y="14" width="3" height="1" fill="#e8a000"/>
+      <rect x="5" y="14" width="2" height="1" fill="#111"/>
+      <rect x="7" y="14" width="3" height="1" fill="#e8a000"/>
+      <rect x="1" y="15" width="4" height="1" fill="#e8a000"/>
+      <rect x="5" y="15" width="2" height="1" fill="#111"/>
+      <rect x="7" y="15" width="4" height="1" fill="#e8a000"/>
+    </svg>
+  </div>
+
+  <!-- Logo -->
+  <div id="logo-bar">
+    <div id="logo-text">IN<span>MOTION</span> HOSTING</div>
+    <div id="logo-sub">A History in Motion</div>
+  </div>
+
+  <!-- Text panel -->
+  <div id="text-panel">
+    <div id="panel-year"></div>
+    <div id="panel-title"></div>
+    <div id="panel-body"><span class="cursor"></span></div>
+    <div id="progress-dots"></div>
+  </div>
+
+  <div id="scene-counter"></div>
+
+  <div id="nav">
+    <button class="nav-btn" id="btn-prev">◀ PREV</button>
+    <button class="nav-btn" id="btn-next">NEXT ▶</button>
+  </div>
+
+  <div id="progress-bar-track">
+    <div id="progress-bar-fill"></div>
+  </div>
+
+  <!-- Hanafuda overlay -->
+  <div id="hanafuda-overlay">
+    <div id="hanafuda-card">
+      <div class="hf-month-label" id="hf-month"></div>
+      <div class="hf-art" id="hf-art"></div>
+      <div class="hf-year-badge" id="hf-year"></div>
+      <div class="hf-title-badge" id="hf-title-badge"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Scenes ────────────────────────────────────────────────────────
+const SCENES = [
+  {
+    year: "2001",
+    title: "The Beginning",
+    body: "Two entrepreneurs in Los Angeles, CA set out to build a web hosting company that actually cares. InMotion Hosting is born — with a mission to deliver real support, real uptime, and real value to businesses of every size.",
+    sky: "sky-dawn",
+    hfMonth: "January · Pine",
+    hfEmoji: "🌲",
+    hfBg: "linear-gradient(135deg,#2d4a1e 0%,#4a7a32 100%)",
+    hfBorder: "#6aaa52",
+    petalColor: "#a8d5a2",
+    props: "founding",
+    groundA: "#2d5a1b", groundB: "#3a7023",
+    stars: false,
+  },
+  {
+    year: "2003",
+    title: "cPanel & Shared Hosting",
+    body: "InMotion launches cPanel-powered shared hosting — giving small businesses a powerful, easy-to-use control panel. Thousands of websites find a home. The US-based support team answers every ticket, every time.",
+    sky: "sky-morning",
+    hfMonth: "February · Plum Blossom",
+    hfEmoji: "🌸",
+    hfBg: "linear-gradient(135deg,#5a1e4a 0%,#8a3a7a 100%)",
+    hfBorder: "#c06aaa",
+    petalColor: "#f9a8d4",
+    props: "cpanel",
+    groundA: "#2d5a1b", groundB: "#3a7023",
+    stars: false,
+  },
+  {
+    year: "2009",
+    title: "VPS & Dedicated Servers",
+    body: "Growing businesses need more power. InMotion expands into VPS and Dedicated Server hosting — full root access, enterprise-grade hardware, and the same award-winning support, now for developers and enterprises.",
+    sky: "sky-day",
+    hfMonth: "March · Cherry Blossom",
+    hfEmoji: "🌸",
+    hfBg: "linear-gradient(135deg,#6a1a3a 0%,#aa3a6a 100%)",
+    hfBorder: "#dd6a9a",
+    petalColor: "#fda4af",
+    props: "servers",
+    groundA: "#3a7023", groundB: "#4a8a30",
+    stars: false,
+  },
+  {
+    year: "2012",
+    title: "East Coast Data Center",
+    body: "InMotion opens its second data center in Ashburn, Virginia — one of the world's most connected internet exchange hubs. Coast-to-coast redundancy means faster speeds for customers across all of North America.",
+    sky: "sky-bright",
+    hfMonth: "April · Wisteria",
+    hfEmoji: "💜",
+    hfBg: "linear-gradient(135deg,#3a1e5a 0%,#6a3a9a 100%)",
+    hfBorder: "#9a6add",
+    petalColor: "#c4b5fd",
+    props: "datacenter",
+    groundA: "#3a7023", groundB: "#4a8a30",
+    stars: false,
+  },
+  {
+    year: "2015",
+    title: "Award-Winning Support",
+    body: "PCMag Editor's Choice. Top10Reviews Gold Award. CNET Best Hosting. InMotion's US-based 24/7 support — available by phone, live chat, and ticket — earns industry-wide recognition for going above and beyond.",
+    sky: "sky-sunset",
+    hfMonth: "May · Iris",
+    hfEmoji: "🏆",
+    hfBg: "linear-gradient(135deg,#1e3a5a 0%,#3a6a9a 100%)",
+    hfBorder: "#6a9add",
+    petalColor: "#93c5fd",
+    props: "awards",
+    groundA: "#2d5a1b", groundB: "#3a7023",
+    stars: false,
+  },
+  {
+    year: "2017",
+    title: "BoldGrid Acquired",
+    body: "InMotion acquires BoldGrid — a drag-and-drop website builder built on WordPress. Now customers can launch beautiful, professional websites without touching a line of code. Design democratized for everyone.",
+    sky: "sky-dusk",
+    hfMonth: "June · Peony",
+    hfEmoji: "🌹",
+    hfBg: "linear-gradient(135deg,#4a1e3a 0%,#7a3a6a 100%)",
+    hfBorder: "#aa6a9a",
+    petalColor: "#f9a8d4",
+    props: "boldgrid",
+    groundA: "#2d5a1b", groundB: "#3a7023",
+    stars: true,
+  },
+  {
+    year: "2018",
+    title: "Amsterdam — Going Global",
+    body: "InMotion opens its third data center in Amsterdam, Netherlands — bringing low-latency hosting to European customers. Three data centers. One mission: power the web for everyone, everywhere on Earth.",
+    sky: "sky-night",
+    hfMonth: "July · Clover",
+    hfEmoji: "🌍",
+    hfBg: "linear-gradient(135deg,#1e3a2a 0%,#3a6a4a 100%)",
+    hfBorder: "#6aaa8a",
+    petalColor: "#86efac",
+    props: "globe",
+    groundA: "#1e3a10", groundB: "#2d5a1b",
+    stars: true,
+  },
+  {
+    year: "2020s",
+    title: "Managed WordPress & Beyond",
+    body: "InMotion launches Managed WordPress hosting — automatic updates, staging environments, and expert WP support baked in. 20+ years in, the mission hasn't changed: be the hosting company you can actually count on.",
+    sky: "sky-future",
+    hfMonth: "August · Moon",
+    hfEmoji: "🚀",
+    hfBg: "linear-gradient(135deg,#1a2b5e 0%,#0073e6 100%)",
+    hfBorder: "#3399ff",
+    petalColor: "#fde68a",
+    props: "wordpress",
+    groundA: "#0055aa", groundB: "#0073e6",
+    stars: false,
+  },
+];
+
+// ── State ─────────────────────────────────────────────────────────
+let currentScene = 0;
+let typewriterTimer = null;
+let autoTimer = null;
+let transitioning = false;
+const DURATION = 8000;
+
+// ── DOM ───────────────────────────────────────────────────────────
+const sky       = document.getElementById('sky');
+const stars     = document.getElementById('stars');
+const props     = document.getElementById('props');
+const clouds    = document.getElementById('clouds');
+const mountains = document.getElementById('mountains');
+const panelYear  = document.getElementById('panel-year');
+const panelTitle = document.getElementById('panel-title');
+const panelBody  = document.getElementById('panel-body');
+const progressDots = document.getElementById('progress-dots');
+const sceneCounter = document.getElementById('scene-counter');
+const overlay   = document.getElementById('hanafuda-overlay');
+const card      = document.getElementById('hanafuda-card');
+const hfMonth   = document.getElementById('hf-month');
+const hfArt     = document.getElementById('hf-art');
+const hfYear    = document.getElementById('hf-year');
+const hfTBadge  = document.getElementById('hf-title-badge');
+const fill      = document.getElementById('progress-bar-fill');
+const flash     = document.getElementById('flash');
+const groundTop = document.getElementById('ground-top');
+const groundScroll = document.getElementById('ground-scroll');
+
+// ── Build clouds ──────────────────────────────────────────────────
+(function buildClouds() {
+  const pos = [
+    [3,10,'c'],[14,6,'a'],[28,14,'b'],[42,8,'a'],[56,12,'c'],
+    [68,5,'b'],[80,16,'a'],[92,9,'b'],[106,7,'c'],[118,13,'a'],
+    [132,10,'b'],[146,6,'c'],[158,15,'a'],[172,8,'b'],[186,12,'c'],
+    [198,5,'a'],[212,14,'b'],[226,9,'c'],[240,7,'a'],[254,13,'b'],
+    [268,11,'c'],[282,6,'a'],[296,15,'b']
+  ];
+  pos.forEach(([x, y, t]) => {
+    const c = document.createElement('div');
+    c.className = `cloud cloud-${t}`;
+    c.style.cssText = `left:${x}%;top:${y}%;opacity:${0.45+Math.random()*0.45}`;
+    clouds.appendChild(c);
+  });
+})();
+
+// ── Build stars ───────────────────────────────────────────────────
+(function buildStars() {
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*90}%;animation-delay:${Math.random()*3}s;animation-duration:${1+Math.random()*2.5}s`;
+    stars.appendChild(s);
+  }
+})();
+
+// ── Build mountains ───────────────────────────────────────────────
+(function buildMountains() {
+  const mts = [
+    {l:'2%',  w:200, h:110, c:'#162040'},
+    {l:'16%', w:260, h:145, c:'#1a2850'},
+    {l:'35%', w:180, h:95,  c:'#121c3a'},
+    {l:'52%', w:280, h:155, c:'#1a2850'},
+    {l:'70%', w:210, h:120, c:'#162040'},
+    {l:'86%', w:240, h:130, c:'#1a2850'},
+  ];
+  mts.forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'mountain';
+    el.style.cssText = `left:${m.l};border-left:${m.w/2}px solid transparent;border-right:${m.w/2}px solid transparent;border-bottom:${m.h}px solid ${m.c};`;
+    mountains.appendChild(el);
+  });
+})();
+
+// ── Build dots ────────────────────────────────────────────────────
+function buildDots() {
+  progressDots.innerHTML = '';
+  SCENES.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = `dot${i === currentScene ? ' active' : i < currentScene ? ' done' : ''}`;
+    d.title = SCENES[i].year;
+    d.addEventListener('click', () => { if (!transitioning) goTo(i); });
+    progressDots.appendChild(d);
+  });
+}
+
+// ── Build props ───────────────────────────────────────────────────
+function buildProps(key) {
+  const builders = {
+    founding: () => {
+      props.innerHTML = `
+        <div class="prop tree" style="right:38%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="prop tree" style="right:28%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="prop building" style="right:8%;width:80px;height:108px;">
+          <div class="b-windows" style="grid-template-columns:1fr 1fr;">
+            <div class="bw"></div><div class="bw off"></div>
+            <div class="bw off"></div><div class="bw"></div>
+            <div class="bw"></div><div class="bw off"></div>
+            <div class="bw"></div><div class="bw"></div>
+          </div>
+        </div>
+        <div class="ribbon prop-enter" style="position:absolute;right:5%;bottom:108px;">EST. 2001 · LOS ANGELES, CA</div>
+      `;
+    },
+    cpanel: () => {
+      props.innerHTML = `
+        <div class="prop tree" style="right:42%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="prop tree" style="right:34%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="prop cpanel-terminal prop-enter" style="right:10%;"></div>
+      `;
+    },
+    servers: () => {
+      props.innerHTML = `
+        <div class="prop server-rack prop-enter" style="right:28%;animation-delay:0.1s"></div>
+        <div class="prop server-rack prop-enter" style="right:18%;"></div>
+        <div class="prop server-rack prop-enter" style="right:8%;animation-delay:0.2s"></div>
+        <div class="prop tree" style="right:44%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+      `;
+    },
+    datacenter: () => {
+      props.innerHTML = `
+        <div class="prop datacenter prop-enter" style="right:6%;">
+          <div class="dc-windows">
+            <div class="dc-win"></div><div class="dc-win"></div><div class="dc-win"></div>
+            <div class="dc-win"></div><div class="dc-win"></div><div class="dc-win"></div>
+            <div class="dc-win"></div><div class="dc-win"></div><div class="dc-win"></div>
+            <div class="dc-win"></div><div class="dc-win"></div><div class="dc-win"></div>
+          </div>
+        </div>
+        <div class="prop server-rack prop-enter" style="right:28%;"></div>
+        <div class="prop server-rack prop-enter" style="right:20%;animation-delay:0.15s"></div>
+      `;
+    },
+    awards: () => {
+      props.innerHTML = `
+        <div class="trophy-wrap prop-enter">
+          <div class="trophy-cup">★</div>
+          <div class="trophy-stem"></div>
+          <div class="trophy-base"></div>
+        </div>
+        <div class="prop tree" style="right:38%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="prop tree" style="right:46%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div style="position:absolute;bottom:88px;right:13%;font-size:20px;animation:starOrbit 4s linear infinite;">⭐</div>
+        <div style="position:absolute;bottom:88px;right:13%;font-size:20px;animation:starOrbit 4s linear infinite reverse;animation-delay:2s;">⭐</div>
+      `;
+    },
+    boldgrid: () => {
+      props.innerHTML = `
+        <div class="prop tree" style="right:40%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="prop tree" style="right:32%;"><div class="tree-trunk"></div><div class="tree-top"></div></div>
+        <div class="boldgrid-sign prop-enter" style="position:absolute;bottom:24px;right:12%;">
+          <div class="bg-bold">BOLD</div>
+          <div class="bg-grid">GRID</div>
+        </div>
+      `;
+    },
+    globe: () => {
+      props.innerHTML = `
+        <div class="globe-wrap prop-enter">🌍</div>
+        <div class="prop server-rack prop-enter" style="right:30%;"></div>
+        <div class="prop server-rack prop-enter" style="right:22%;animation-delay:0.12s"></div>
+      `;
+    },
+    wordpress: () => {
+      props.innerHTML = `
+        <div class="wp-badge prop-enter">WP</div>
+        <div class="rocket-wrap prop-enter">
+          <div class="rocket-body">
+            <div class="rocket-nose"></div>
+            <div class="rocket-window"></div>
+            <div class="rocket-fin-l"></div>
+            <div class="rocket-fin-r"></div>
+            <div class="rocket-flame"></div>
+          </div>
+        </div>
+      `;
+    },
+  };
+  if (builders[key]) builders[key]();
+}
+
+// ── Hanafuda transition ───────────────────────────────────────────
+function showHanafuda(scene, done) {
+  hfMonth.textContent = scene.hfMonth;
+  hfArt.textContent = scene.hfEmoji;
+  hfYear.textContent = scene.year;
+  hfTBadge.textContent = scene.title;
+  card.style.background = scene.hfBg;
+  card.style.borderColor = scene.hfBorder;
+
+  spawnPetals(scene.petalColor);
+
+  overlay.style.opacity = '1';
+  card.className = '';
+  void card.offsetWidth;
+  card.classList.add('flip-in');
+
+  setTimeout(() => {
+    card.classList.remove('flip-in');
+    card.classList.add('flip-out');
+    setTimeout(() => {
+      overlay.style.opacity = '0';
+      card.className = '';
+      if (done) done();
+    }, 440);
+  }, 1300);
+}
+
+function spawnPetals(color) {
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 5 + Math.random() * 8;
+      p.style.cssText = `
+        left:${15+Math.random()*70}%;
+        top:${5+Math.random()*35}%;
+        background:${color};
+        width:${size}px; height:${size}px;
+        animation-duration:${1.8+Math.random()*2}s;
+        animation-delay:${Math.random()*0.4}s;
+        transform:rotate(${Math.random()*360}deg);
+      `;
+      document.getElementById('stage').appendChild(p);
+      setTimeout(() => p.remove(), 4500);
+    }, i * 70);
+  }
+}
+
+// ── Typewriter ────────────────────────────────────────────────────
+function typewrite(text, el, speed) {
+  if (typewriterTimer) clearInterval(typewriterTimer);
+  el.innerHTML = '<span class="cursor"></span>';
+  let i = 0;
+  typewriterTimer = setInterval(() => {
+    if (i >= text.length) { clearInterval(typewriterTimer); return; }
+    const cursor = el.querySelector('.cursor');
+    el.insertBefore(document.createTextNode(text[i]), cursor);
+    i++;
+  }, speed);
+}
+
+// ── Render scene ──────────────────────────────────────────────────
+function renderScene(sc, animate) {
+  sky.className = sc.sky;
+  stars.style.opacity = sc.stars ? '1' : '0';
+
+  const g = `repeating-linear-gradient(90deg,${sc.groundA} 0px,${sc.groundA} 16px,${sc.groundB} 16px,${sc.groundB} 32px)`;
+  groundTop.style.background = g;
+  groundScroll.style.background = g;
+
+  buildProps(sc.props);
+
+  panelYear.textContent = `▶ ${sc.year}`;
+  panelTitle.textContent = sc.title;
+  if (animate) {
+    typewrite(sc.body, panelBody, 20);
+  } else {
+    panelBody.innerHTML = sc.body + '<span class="cursor"></span>';
+  }
+
+  buildDots();
+  sceneCounter.textContent = `${SCENES.indexOf(sc)+1} / ${SCENES.length}`;
+}
+
+// ── Progress bar ──────────────────────────────────────────────────
+function startProgress() {
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  void fill.offsetWidth;
+  fill.style.transition = `width ${DURATION}ms linear`;
+  fill.style.width = '100%';
+}
+
+// ── Navigate ──────────────────────────────────────────────────────
+function goTo(idx, skipTransition) {
+  if (transitioning) return;
+  idx = ((idx % SCENES.length) + SCENES.length) % SCENES.length;
+  transitioning = true;
+  clearTimeout(autoTimer);
+  currentScene = idx;
+  const sc = SCENES[idx];
+
+  if (skipTransition) {
+    renderScene(sc, false);
+    transitioning = false;
+    startAuto();
+    startProgress();
+    return;
+  }
+
+  flash.style.opacity = '0.35';
+  setTimeout(() => { flash.style.opacity = '0'; }, 75);
+
+  showHanafuda(sc, () => {
+    renderScene(sc, true);
+    transitioning = false;
+    startAuto();
+    startProgress();
+  });
+}
+
+function startAuto() {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => goTo(currentScene + 1), DURATION);
+}
+
+// ── Controls ──────────────────────────────────────────────────────
+document.getElementById('btn-next').addEventListener('click', () => goTo(currentScene + 1));
+document.getElementById('btn-prev').addEventListener('click', () => goTo(currentScene - 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(currentScene + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(currentScene - 1); }
+});
+
+// ── Tux walk bob ──────────────────────────────────────────────────
+const tux = document.getElementById('tux-container');
+let bob = 0;
+const bobs = [0, -2, 0, -1];
+setInterval(() => {
+  bob = (bob + 1) % 4;
+  tux.style.marginBottom = bobs[bob] + 'px';
+}, 190);
+
+// ── Init ──────────────────────────────────────────────────────────
+const saved = parseInt(localStorage.getItem('imh-scene') || '0', 10);
+const startIdx = (!isNaN(saved) && saved >= 0 && saved < SCENES.length) ? saved : 0;
+renderScene(SCENES[startIdx], true);
+currentScene = startIdx;
+buildDots();
+sceneCounter.textContent = `${startIdx+1} / ${SCENES.length}`;
+startAuto();
+startProgress();
+setInterval(() => { localStorage.setItem('imh-scene', currentScene); }, 1000);
+</script>
+</body>
+</html>
