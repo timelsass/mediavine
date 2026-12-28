@@ -624,3 +624,51 @@ main {
   margin: 0;
   padding: 0;
 }
+
+/* Small screens */
+@media (max-width: 768px), (max-height: 500px) {
+	main {
+		padding: 0 1rem;
+	}
+	/* Lay the page title flat along the top so it stays clear of the content. */
+	article > header {
+		left: 0;
+	}
+	.title {
+		writing-mode: horizontal-tb;
+		position: absolute;
+		top: 0;
+		left: 20px;
+		right: 84px;
+		font-size: 24px;
+		line-height: 72px;
+		letter-spacing: -1px;
+		white-space: nowrap;
+	}
+	/* Starting size for the scaled demos, until global.js sets the exact one.
+	   Without it the full size demo stretches the page on phones. */
+	main .resizable {
+		transform: translate(-50%, -50%) scale(.35);
+	}
+}
+
+/* Touch screens keep :hover after a tap, which left the menu icon showing an X
+   once the menu was closed. */
+@media (hover: none) {
+	.menu-toggle-wrapper:hover > .menu-toggle:not(.menu-open) span {
+		background: #45a4a8;
+	}
+	.menu-toggle-wrapper:hover > .menu-toggle:not(.menu-open)::before,
+	.menu-toggle-wrapper:hover > .menu-toggle:not(.menu-open)::after {
+		left: 0;
+		width: 22px;
+		-webkit-transform: none;
+		transform: none;
+	}
+	.menu-toggle-wrapper:hover > .menu-toggle:not(.menu-open)::before {
+		top: 0;
+	}
+	.menu-toggle-wrapper:hover > .menu-toggle:not(.menu-open)::after {
+		bottom: 0;
+	}
+}

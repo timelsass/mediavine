@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Engineering Standards">
+  <rect width="1200" height="800" fill="#12202a"/>
+  <text x="600" y="130" text-anchor="middle" font-family="Oswald, Helvetica, Arial, sans-serif" font-size="56" font-weight="600" letter-spacing="2" fill="#fff">Engineering <tspan fill="#45a4a8">Standards</tspan></text>
+  <!-- open book -->
+  <path d="M230 235q190-50 370 25 180-75 370-25v345q-190-50-370 25-180-75-370-25z" fill="#45a4a8"/>
+  <path d="M255 215q180-45 345 30v330q-165-75-345-30z" fill="#f5f5f5"/>
+  <path d="M945 215q-180-45-345 30v330q165-75 345-30z" fill="#e6ecee"/>
+  <!-- checklist -->
+  <g fill="none" stroke="#45a4a8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 295l16 16 28-32"/><path d="M300 375l16 16 28-32"/><path d="M300 455l16 16 28-32"/>
+  </g>
+  <g stroke="#c4d2d8" stroke-width="16" stroke-linecap="round"><path d="M380 297l160 22"/><path d="M380 377l130 18"/><path d="M380 457l160 22"/></g>
+  <!-- person and AI -->
+  <g fill="#2c4857"><circle cx="705" cy="345" r="36"/><path d="M640 465a65 65 0 0 1 130 0z"/></g>
+  <path d="M860 315q9 56 65 65-56 9-65 65-9-56-65-65 56-9 65-65z" fill="#f2a65a"/>
+</svg>

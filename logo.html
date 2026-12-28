@@ -67,6 +67,13 @@ body {
     margin-left: var(--logo-margin);
 }
 
+
+/* No room for the title in short windows, such as the portfolio lightbox on a phone. */
+@media (max-height: 500px) {
+    .title {
+        opacity: 0;
+    }
+}
 </style>
 </head>
 <body>

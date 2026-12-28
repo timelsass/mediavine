@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<title>Tim Elsass - Design and Development Portfolio</title>
+<title>Tim Elsass - Senior Agentic Engineer Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="Description" content="A collection of works by Tim Elsass in the digital design and development fields.">
+<meta name="Description" content="A collection of works by Tim Elsass, Senior Agentic Engineer, in AI, digital design, and development.">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
@@ -114,6 +114,9 @@ section {
 }
 
 /* portfolio grid items */
+.grid {
+    margin: 0 auto;
+}
 .grid-item {
     width: 25%;
     max-width: 300px;
@@ -156,6 +159,30 @@ section {
     width: 300px;
 }
 
+/* play badge on video tiles */
+.grid-item.video .gallery-lightbox::before,
+.grid-item.video .gallery-lightbox::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+.grid-item.video .gallery-lightbox::before {
+    right: 14px;
+    bottom: 68px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #45a4a8;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+}
+.grid-item.video .gallery-lightbox::after {
+    right: 27px;
+    bottom: 81px;
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+}
+
 /* lightbox overrides (not sure why 100% height in default styles isn't working, but this calc solves fine. */
 .glightbox-clean .gslide-desc {
     font-size: 16px;
@@ -167,8 +194,116 @@ section {
         overflow-y: auto;
     }
 }
-.portfolio .glightbox-container .ginner-container.desc-left, .portfolio .glightbox-container .ginner-container.desc-right {
-    max-width: 75vw!important;
+@media (min-width: 769px) {
+    .portfolio .glightbox-container .ginner-container.desc-left, .portfolio .glightbox-container .ginner-container.desc-right {
+        max-width: 75vw!important;
+    }
+}
+
+@media (max-width: 768px), (max-height: 500px) {
+    main {
+        padding: 0 10px;
+    }
+    .filters {
+        padding-top: 72px;
+    }
+    .filters-button-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        box-sizing: border-box;
+        padding-bottom: 12px;
+    }
+    .button {
+        min-height: 44px;
+        padding: 10px 16px;
+        letter-spacing: .1em;
+    }
+    .grid-item {
+        width: min(300px, calc(100vw - 56px));
+        min-width: 0;
+    }
+}
+
+/* The narrowest phones: drop the side margins so full size tiles still fit. */
+@media (max-width: 355px) {
+    .grid-item {
+        width: min(300px, calc(100vw - 20px));
+        margin: 1em 0;
+        box-sizing: border-box;
+    }
+}
+
+/* On phones the lightbox stacks: picture first, then the text below it. The
+   library default prints the text on top of the picture. */
+@media (max-width: 768px) {
+    .glightbox-mobile .glightbox-container .ginner-container {
+        width: 100%!important;
+        max-width: 100%!important;
+        height: 100vh;
+        height: 100dvh;
+        box-sizing: border-box;
+        padding-top: 60px;
+        justify-content: flex-start;
+    }
+    .glightbox-mobile .glightbox-container .gslide-media {
+        flex: 0 0 auto;
+        width: 100%!important;
+        max-width: 100%!important;
+        order: 1;
+    }
+    .glightbox-mobile .glightbox-container .gslide-image img {
+        width: auto;
+        max-width: 100%;
+        max-height: 42vh;
+        object-fit: contain;
+    }
+    .glightbox-mobile .glightbox-container .gslide-external {
+        height: 42vh!important;
+        min-width: 0;
+    }
+    .glightbox-mobile .glightbox-container .gslide-description {
+        position: static;
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: none;
+        box-sizing: border-box;
+        padding: 0;
+        background: #000;
+    }
+    .glightbox-mobile .glightbox-container .gdesc-inner {
+        padding: 20px 20px 40px;
+    }
+    .glightbox-mobile .glightbox-container .gslide-title {
+        font-size: 24px;
+        margin: 0 0 12px;
+    }
+    .glightbox-mobile .glightbox-container .gslide-desc {
+        color: #d0d0d0;
+        line-height: 1.5;
+    }
+}
+
+/* Phones held sideways: picture and text side by side. */
+@media (max-width: 768px) and (orientation: landscape) {
+    .glightbox-mobile .glightbox-container .ginner-container {
+        flex-direction: row;
+        align-items: center;
+        padding: 0 60px 0 0;
+    }
+    .glightbox-mobile .glightbox-container .gslide-media {
+        width: 50%!important;
+    }
+    .glightbox-mobile .glightbox-container .gslide-image img {
+        max-height: 90vh;
+    }
+    .glightbox-mobile .glightbox-container .gslide-external {
+        height: 90vh!important;
+    }
+    .glightbox-mobile .glightbox-container .gslide-description {
+        height: 100%!important;
+    }
 }
 </style>
 </head>
@@ -182,7 +317,6 @@ section {
             <ul class="menu">
                 <li><a href="./index"><span>Home</span></a></li>
                 <li><a href="./portfolio"><span>Portfolio</span></a></li>
-                <li><a href="https://boldgrid.com/central/cloud-wordpress/try?theme=crio&plugins=post-and-page-builder" target="_blank" rel="noopener noreferrer"><span>Demo Theme</span></a></li>
             </ul>
         </nav>
     </header>
@@ -194,12 +328,172 @@ section {
             <section>
                 <div class="button-group filters filters-button-group">
                     <button class="button is-checked" data-filter="*">All</button>
+                    <button class="button" data-filter=".ai">AI</button>
+                    <button class="button" data-filter=".video">Video</button>
                     <button class="button" data-filter=".js-dev">JavaScript</button>
                     <button class="button" data-filter=".php-dev">PHP</button>
                     <button class="button" data-filter=".design">Design</button>
                     <button class="button" data-filter=".opensource">Open Source Projects</button>
                 </div>
                 <div class="grid">
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai">
+                        <div class="grid-title">
+                            Telemetrix
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="./img/telemetrix.svg" class="gallery-lightbox" data-glightbox="title: Telemetrix; descPosition: right; description: .gallery-item-custom-desc21">
+                                <img src="./img/telemetrix.svg" alt="Telemetrix illustration" style="height: 300px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc21">
+                            <p>Telemetrix is a dashboard that shows how AI is being used across an engineering team.  When AI helpers take on real work, it's important to know what they're doing, and Telemetrix puts that in one place.</p>
+                            <p>At a glance you can see which jobs are running, which requests they belong to, how long they take, how often they succeed, and what they cost.  You can also start new AI work, see what's waiting for a person to review, and arrange the dashboard around what matters most to you.  It takes the guesswork out of where AI is helping, and where it needs some attention.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Kinetix
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/niyrPi-B51U" class="gallery-lightbox" data-glightbox="title: Kinetix; descPosition: left; description: .gallery-item-custom-desc22">
+                                <img src="./img/kinetix.svg" alt="Kinetix illustration" style="height: 300px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc22">
+                            <p>Kinetix is a custom built website management system, created to move away from WordPress.  Teams can write pages, build them visually, preview the result, and move approved content to the live site without needing a developer for every change.</p>
+                            <p>What makes it different is that AI is part of the process.  Describe a design you have in mind, and AI creates a mockup you can comment on, revise, and approve.  It also helps create product requirements documents (PRDs), which explain what should be built and why, and then turns an approved one into a plan the team can work from.  People make the decision at each step, and AI takes care of the heavy lifting in between.</p>
+                            <p>The video is a full walkthrough of Kinetix, and runs about 30 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai">
+                        <div class="grid-title">
+                            Engineering Standards
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="./img/engineering-standards.svg" class="gallery-lightbox" data-glightbox="title: Engineering Standards; descPosition: right; description: .gallery-item-custom-desc23">
+                                <img src="./img/engineering-standards.svg" alt="Engineering Standards illustration" style="height: 300px; object-fit: cover;" />
+                            </a>
+                            <a href="./img/engineering-standards-home.webp" class="gallery-lightbox" data-glightbox="title: Documentation Site; descPosition: right; description: .gallery-item-custom-desc24" hidden></a>
+                            <a href="./img/engineering-standards-skill.webp" class="gallery-lightbox" data-glightbox="title: Skill Introduction; descPosition: right; description: .gallery-item-custom-desc25" hidden></a>
+                            <a href="./img/engineering-standards-technical.webp" class="gallery-lightbox" data-glightbox="title: Technical Documentation; descPosition: right; description: .gallery-item-custom-desc26" hidden></a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc23">
+                            <p>Engineering Standards is a shared handbook for how an engineering organization works.                          <div class="gallery-item-desc gallery-item-custom-desc24">
+                            <p>The handbook also publishes itself.  Every time an approved change is made, a full documentation website is automatically built and released, including pages created straight from the skills we've documented.  A skill is a step by step guide that teaches an AI assistant how to do a job, so people are always reading about the same skills the AI is using.  Everything is searchable, and the home page points people to what they need.</p>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc25">
+                            <p>Every skill gets its own page that starts with an introduction to what it does and when it helps.  This one is called "adversarial-review".  Before finished work is shared, it has several different AI reviewers try to find problems with it, so mistakes are caught early.</p>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc26">
+                            <p>For anyone who wants the details, each skill also has a technical page.  The written guide is turned into an easy to read page, and its flowcharts are drawn automatically from simple text, so nobody has to draw or export a picture when the steps change.</p>
+                        </div>
+It covers how an idea becomes a finished product, what good quality and security look like, who takes care of what, and how people can grow in their careers.</p>
+                            <p>What makes it special is that it's written for both people and AI.  The same handbook gives AI assistants their rules and step by step guides, so they work the way the team does instead of making it up as they go.  Work has to pass checks along the way, people stay accountable for the results, and lessons learned go back into the handbook so the next project goes a little smoother.</p>
+                            <p>It also builds and releases its own documentation website automatically, using the same skills the AI assistants follow.  Continue to the next slides to take a look.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Connecting AI to Jira
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/ERDT2Oj9Wqc" class="gallery-lightbox" data-glightbox="title: Connecting AI to Jira; descPosition: right; description: .gallery-item-custom-desc27">
+                                <img src="./img/video-cursor-jira.webp" alt="Connecting AI to Jira video" style="height: 169px; margin-top: 38px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc27">
+                            <p>Jira is where many teams keep track of their work.  In this video I connect it to Cursor, an AI coding assistant, so the two can work together.</p>
+                            <p>The AI finds the work assigned to me, explains what needs to be done, suggests a solution, and marks it as finished, all without jumping back and forth between tools.  It runs about 19 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Finding and Fixing Errors with AI
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/NA-siasSY5c" class="gallery-lightbox" data-glightbox="title: Finding and Fixing Errors with AI; descPosition: right; description: .gallery-item-custom-desc28">
+                                <img src="./img/video-cursor-rollbar.webp" alt="Finding and Fixing Errors with AI video" style="height: 169px; margin-top: 38px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc28">
+                            <p>Rollbar is a service that keeps a record of errors happening in an app or website.  In this video I connect it to Cursor, an AI coding assistant, so the AI can see what's going wrong.</p>
+                            <p>From there it tracks down a real issue and fixes it with very little effort from me.  It runs about 11 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Teaching AI New Skills
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/RHFsLzvAOgo" class="gallery-lightbox" data-glightbox="title: Teaching AI New Skills; descPosition: right; description: .gallery-item-custom-desc29">
+                                <img src="./img/video-skill-write.svg" alt="Teaching AI New Skills video" style="height: 300px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc29">
+                            <p>A skill is a step by step guide that teaches an AI assistant how to do a job.  This video shows a skill called "skill-write", which helps you write new ones.</p>
+                            <p>I talk through what it does, and then use it to create a brand new skill on the spot that sorts through reported errors.  It runs about 18 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Creating Tickets with AI
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/Jfn2UoYoMYA" class="gallery-lightbox" data-glightbox="title: Creating Tickets with AI; descPosition: right; description: .gallery-item-custom-desc30">
+                                <img src="./img/video-ticket-create.svg" alt="Creating Tickets with AI video" style="height: 300px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc30">
+                            <p>A good work request explains what is needed, why it matters, what success looks like, and what it depends on.  This video shows a skill called "ticket-create" that turns a simple description into a complete request with all four.</p>
+                            <p>If something is missing, the AI asks instead of guessing.  It runs about 8 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Automated Storypointing
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://www.youtube.com/watch?v=UKRE5bDrzTE" class="gallery-lightbox" data-glightbox="title: Automated Storypointing; descPosition: right; description: .gallery-item-custom-desc31">
+                                <img src="./img/video-storypoints.svg" alt="Automated Storypointing video" style="height: 300px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc31">
+                            <p>Story points are a way for teams to size up how much effort a piece of work will take.  Agreeing on them usually means talking through each request, one at a time, in a weekly planning meeting.</p>
+                            <p>This automation takes that off everyone's plate.  AI finds the work that hasn't been sized yet, looks into what it involves, sets the points, and leaves a note explaining why.  It was used to fully automate storypointing across the company for all departments, which cut down the time spent in weekly sprint planning meetings and gave people more time to get things done.  The video runs about 25 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Resolving Security Issues with AI
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/ctlR9YdC4WI" class="gallery-lightbox" data-glightbox="title: Resolving Security Issues with AI; descPosition: right; description: .gallery-item-custom-desc32">
+                                <img src="./img/video-red-team.svg" alt="Resolving Security Issues with AI video" style="height: 300px; object-fit: cover;" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc32">
+                            <p>A "red team" is a group that acts like an attacker, looking for weak spots in a company's systems so they can be fixed before someone with bad intentions finds them.</p>
+                            <p>I led a major project to resolve hundreds of security issues the red team reported.  Work that was expected to take months was completed in just a couple of weeks.  This video is from an engineering all hands meeting, and runs about 16 minutes.</p>
+                        </div>
+                    </div>
+
                     <!-- GRID ITEM -->
                     <div class="grid-item design js-dev">
                         <div class="grid-title">
@@ -525,7 +819,9 @@ section {
         // init Isotope
         var iso = new Isotope( '.grid', {
             itemSelector: '.grid-item',
-            layoutMode: 'fitRows'
+            layoutMode: 'masonry',
+            // size the grid to its columns so it can be centered
+            masonry: { fitWidth: true }
         });
 
         // bind filter button click
@@ -573,6 +869,7 @@ section {
             closeEffect: 'fade',
             height: '100vh', 
             width: '75vw',
+            moreLength: 0, // show full descriptions on phones
         });
 
     </script>

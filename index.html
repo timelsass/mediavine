@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<title>Tim Elsass - Javascript & Front End Developer</title>
+<title>Tim Elsass - Senior Agentic Engineer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="Description" content="Tim Elsass is an experienced JavaScript and front end developer located in Newport News, Virginia.">
+<meta name="Description" content="Tim Elsass is a Senior Agentic Engineer located in Newport News, Virginia.">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
@@ -123,6 +123,59 @@ section {
 .social-media a:hover {
     opacity: 1;
 }
+
+/* Small tablets and phones held sideways: keep the row, scale it to fit. */
+@media (max-width: 960px), (max-height: 500px) {
+    body {
+        overflow: hidden auto;
+    }
+    .top {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+    .top img {
+        width: min(36vw, 70vh);
+    }
+    .top .first, .top .last {
+        font-size: min(11.5vw, 126px);
+        letter-spacing: -.063em;
+    }
+    .name {
+        white-space: nowrap;
+    }
+    .profession {
+        font-size: min(3.6vw, 30px);
+        margin-top: -.5em;
+    }
+}
+
+/* Phones held upright: stack the photo above the name. */
+@media (max-width: 600px) and (orientation: portrait) {
+    .top {
+        flex-direction: column;
+    }
+    .top img {
+        width: min(64vw, 40vh);
+    }
+    .name {
+        text-align: center;
+    }
+    .top .first, .top .last {
+        font-size: 21vw;
+    }
+    .profession {
+        font-size: 6.4vw;
+        margin-top: -.4em;
+    }
+    .social-media {
+        justify-content: center;
+        margin: 16px 0 0;
+    }
+    .social-media a {
+        padding: 5px 0;
+    }
+}
 </style>
 </head>
 <body>
@@ -135,7 +188,6 @@ section {
             <ul class="menu">
                 <li><a href="./index"><span>Home</span></a></li>
                 <li><a href="./portfolio"><span>Portfolio</span></a></li>
-                <li><a href="https://boldgrid.com/central/cloud-wordpress/try?theme=crio&plugins=post-and-page-builder" target="_blank" rel="noopener noreferrer"><span>Demo Theme</span></a></li>
             </ul>
         </nav>
     </header>
@@ -146,14 +198,14 @@ section {
             </header>
             <section>
                 <div class="top">
-                    <img src="./img/timelsass.png">
+                    <img src="./img/timelsass.png" alt="Portrait of Tim Elsass">
                     <div class="details">
                         <div class="name">
                             <div class="first">tim</div>
                             <div class="last">elsass</div>
                         </div>
                         <div class="profession">
-                            JavaScript & Front End Developer
+                            Senior Agentic Engineer
                         </div>
                         <div class="social-media">
                             <a href="https://www.npmjs.com/~time">

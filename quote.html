@@ -262,6 +262,17 @@ cite:after {
         transform: translateY(0px);
     }
 }
+
+/* No room for the title in short windows, such as the portfolio lightbox on a phone. */
+@media (max-height: 500px) {
+    /* global.js sizes the quote from this; its padding makes it taller than it measures */
+    main {
+        height: 62%;
+    }
+    .title {
+        opacity: 0;
+    }
+}
 </style>
 </head>
 <body>

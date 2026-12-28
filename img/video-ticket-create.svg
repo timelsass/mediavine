@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Creating Tickets">
+  <rect width="1200" height="800" fill="#12202a"/>
+  <text x="600" y="135" text-anchor="middle" font-family="Oswald, Helvetica, Arial, sans-serif" font-size="70" font-weight="600" letter-spacing="2" fill="#fff">Creating <tspan fill="#45a4a8">Tickets</tspan></text>
+  <path d="M260 250a20 20 0 0 1 20-20h230a20 20 0 0 1 20 20v120a20 20 0 0 1-20 20H370l-50 50v-50h-40a20 20 0 0 1-20-20z" fill="#2c4857"/>
+  <g stroke="#fff" opacity=".75" stroke-width="14" stroke-linecap="round"><path d="M300 285h190"/><path d="M300 330h130"/></g>
+  <path d="M455 425q12 74 86 86-74 12-86 86-12-74-86-86 74-12 86-86z" fill="#f2a65a"/>
+  <rect x="610" y="205" width="330" height="390" rx="20" fill="#f5f5f5"/>
+  <g fill="#45a4a8"><rect x="645" y="240" width="80" height="20" rx="8"/><rect x="645" y="328" width="60" height="20" rx="8"/><rect x="645" y="416" width="110" height="20" rx="8"/><rect x="645" y="504" width="150" height="20" rx="8"/></g>
+  <g stroke="#c4d2d8" stroke-width="14" stroke-linecap="round"><path d="M652 288h245"/><path d="M652 376h210"/><path d="M652 464h245"/><path d="M652 552h180"/></g>
+</svg>

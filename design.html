@@ -158,6 +158,15 @@ header > button {
     text-transform: uppercase;
     border-top: none;
 }
+@media (max-width: 768px), (max-height: 500px) {
+    article > header {
+        left: auto;
+    }
+    /* the card is only 400px wide, so let it scale up to fill a phone */
+    .resizable {
+        width: 400px;
+    }
+}
 
 </style>
 </head>
@@ -175,7 +184,7 @@ header > button {
                         <img class="img-responsive" src="https://source.unsplash.com/random/400x200">
                         <div class="profile-info">
                           <img class="profile-pic" src="https://pbs.twimg.com/profile_images/910579937089859584/rbsL-1ze_400x400.jpg">
-                          <h2 class="hvr-underline-from-center">Tim<span>Developer</span></h2>
+                          <h2 class="hvr-underline-from-center">Tim<span>Senior Agentic Engineer</span></h2>
                           <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
                           <a href="#"><i class="fa fa-twitter"></i></a>
                           <a href="#"><i class="fa fa-envelope-o"></i></a>

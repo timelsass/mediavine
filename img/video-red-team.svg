@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Security Fixes">
+  <rect width="1200" height="800" fill="#12202a"/>
+  <text x="600" y="135" text-anchor="middle" font-family="Oswald, Helvetica, Arial, sans-serif" font-size="70" font-weight="600" letter-spacing="2" fill="#fff">Security <tspan fill="#45a4a8">Fixes</tspan></text>
+  <path d="M600 200l210 75v130c0 105-85 170-210 215-125-45-210-110-210-215V275z" fill="#45a4a8"/>
+  <path d="M600 235l175 63v107c0 85-68 140-175 180-107-40-175-95-175-180V298z" fill="#f5f5f5"/>
+  <path d="M515 400l60 60 115-125" fill="none" stroke="#2f7f83" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M860 215q10 63 73 73-63 10-73 73-10-63-73-73 63-10 73-73z" fill="#f2a65a"/>
+</svg>
