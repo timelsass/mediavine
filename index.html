@@ -1,184 +1,21 @@
 <!doctype html>
 <html lang="en-US">
 <head>
+<meta charset="utf-8">
 <title>Tim Elsass - Senior Agentic Engineer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="Description" content="Tim Elsass is a Senior Agentic Engineer located in Newport News, Virginia.">
+<meta name="Description" content="Tim Elsass is a Senior Agentic Engineer located in Newport News, Virginia.  See a portfolio of work in AI, development, and design, along with skills and accomplishments.">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="./fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="./global.css" rel="stylesheet" type="text/css">
-<style>
-:root {
-	--background: #f5f5f5;
-	--color: #45a4a8;
-	--logo-margin: 1.813em;
-}
-
-body {
-	font-family: 'Oswald', sans-serif;
-    background-color: var(--background);
-    color: #233b48;
-    overflow: hidden;
-}
-
-.resizable {
-    font-size: 16px;
-    display: flex;
-    margin: auto;
-    justify-content: center;
-    width:766px;
-    height: 501px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.branding {
-    display: flex;
-}
-
-/* leaf */
-.branding:after {
-    content: "";
-    width: 107px;
-    height: 100px;
-    border: 33px solid var(--color);
-    border-radius: 115px 0px;
-    transform: rotate(-20deg);
-    margin-left: calc(var(--logo-margin) + .5em);
-    margin-top: calc(var(--logo-margin) - .25em);
-    box-shadow: 0px 0x 0px 3px var(--color);
-}
-
-.m:before,
-.m > div,
-.m:after {
-    display: inline-block;
-    height: 501px;
-    width: 166px;
-    background-color: var(--color);
-    border-top-right-radius: 166px;
-    border-bottom-left-radius: 166px;
-    content: "";
-}
-.m:before {
-    margin-right: var(--logo-margin);
-}
-.m:after {
-    margin-left: var(--logo-margin);
-}
-main {
-    font-size: 18px;
-}
-section {
-    padding: 0;
-}
-.top {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100vh
-}
-.top img {
-    border-style: none;
-    border-radius: 100%;
-    width: 353px;
-}
-.top .first {
-    color: #45a4a8;
-}
-.top .first, .top .last {
-    letter-spacing: -8px;
-    font-size: 126px;
-    display: inline-grid;
-}
-.profession {
-    font-size: 30px;
-    margin-top: -30px;
-    text-align: right;
-    color: #c1c1c1;
-}
-.social-media {
-    display: flex;
-    justify-content: flex-end;
-    margin-right: -10px;
-    margin-top: 2px;
-}
-.social-media svg {
-    padding-left: 12px;
-    padding-right: 12px;
-    fill: #233b48;
-    width: 34px;
-}
-.social-media a {
-    text-decoration: none;
-    text-align: center;
-    opacity: 0.7;
-    transition: 0.3s;
-}
-.social-media a:hover {
-    opacity: 1;
-}
-
-/* Small tablets and phones held sideways: keep the row, scale it to fit. */
-@media (max-width: 960px), (max-height: 500px) {
-    body {
-        overflow: hidden auto;
-    }
-    .top {
-        height: auto;
-        min-height: 100vh;
-        min-height: 100svh;
-    }
-    .top img {
-        width: min(36vw, 70vh);
-    }
-    .top .first, .top .last {
-        font-size: min(11.5vw, 126px);
-        letter-spacing: -.063em;
-    }
-    .name {
-        white-space: nowrap;
-    }
-    .profession {
-        font-size: min(3.6vw, 30px);
-        margin-top: -.5em;
-    }
-}
-
-/* Phones held upright: stack the photo above the name. */
-@media (max-width: 600px) and (orientation: portrait) {
-    .top {
-        flex-direction: column;
-    }
-    .top img {
-        width: min(64vw, 40vh);
-    }
-    .name {
-        text-align: center;
-    }
-    .top .first, .top .last {
-        font-size: 21vw;
-    }
-    .profession {
-        font-size: 6.4vw;
-        margin-top: -.4em;
-    }
-    .social-media {
-        justify-content: center;
-        margin: 16px 0 0;
-    }
-    .social-media a {
-        padding: 5px 0;
-    }
-}
-</style>
+<link rel="stylesheet" href="./scripts/glightbox.min.css" />
+<link href="./home.css" rel="stylesheet" type="text/css">
+<script src="./scripts/glightbox.min.js"></script>
 </head>
-<body>
+<body class="portfolio">
     <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <nav role="navigation">
@@ -186,23 +23,27 @@ section {
                 <div class="menu-toggle"><span>Menu</span></div>
             </div>
             <ul class="menu">
-                <li><a href="./index"><span>Home</span></a></li>
-                <li><a href="./portfolio"><span>Portfolio</span></a></li>
+                <li><a href="#home"><span>Home</span></a></li>
+                <li><a href="#portfolio"><span>Portfolio</span></a></li>
+                <li><a href="#skills"><span>Skills</span></a></li>
             </ul>
         </nav>
     </header>
     <main id="main" role="main">
-        <article>
+        <article id="home">
             <header>
                 <h1 class="title">Home</h1>
             </header>
             <section>
                 <div class="top">
-                    <img src="./img/timelsass.png" alt="Portrait of Tim Elsass">
+                    <svg class="portrait" role="img" aria-label="Portrait of Tim Elsass" viewBox="0 0 400 400">
+                        <clipPath id="portrait-circle"><circle cx="200" cy="200" r="200"/></clipPath>
+                        <path fill="#1a1914" stroke="#1a1914" d="M214,295 222,338 203,358 177,374 174,375 173,335 173,334 189,332 196,303 195,299 195,298 196,298z" style="--x:16px;--y:83px;--d:1.29s"/><path fill="#7e6564" stroke="#7e6564" d="M146,71 203,74 203,77 198,116 198,117 195,118 195,116 167,103 150,81 147,74 145,74z" style="--x:-79px;--y:-95px;--d:0.94s"/><path fill="#051017" stroke="#051017" d="M308,63 277,110 276,110 246,70 247,68 248,68z" style="--x:5px;--y:-121px;--d:0.86s"/><path fill="#1e1f1c" stroke="#1e1f1c" d="M308,63 309,63 310,67 318,104 321,109 319,109 315,126 280,111 278,112 277,112 277,110z" style="--x:50px;--y:-58px;--d:0.91s"/><path fill="#201f1a" stroke="#201f1a" d="M244,275 244,276 249,317 249,319 248,319 223,336 223,338 222,338 214,295 214,294 228,284z" style="--x:57px;--y:142px;--d:0.74s"/><path fill="#8c625f" stroke="#8c625f" d="M213,205 217,244 168,225 167,224 161,209z" style="--x:4px;--y:133px;--d:0.86s"/><path fill="#7d625c" stroke="#7d625c" d="M144,71 146,71 145,74 147,74 150,81 167,103 195,116 195,118 177,125 175,125 170,123 159,114 124,94z" style="--x:-35px;--y:-104px;--d:1.38s"/><path fill="#c5a08c" stroke="#c5a08c" d="M119,59 125,60 144,71 124,94 123,94 92,91 94,69z" style="--x:-142px;--y:-64px;--d:1.09s"/><path fill="#171c1c" stroke="#171c1c" d="M280,111 315,126 322,148 322,149 299,150 316,167 315,169 293,177 297,149 278,112z" style="--x:48px;--y:-66px;--d:0.92s"/><path fill="#886662" stroke="#886662" d="M107,114 108,114 170,123 175,125 175,141 171,142 145,137 144,137 107,130 106,130 107,116z" style="--x:-26px;--y:-84px;--d:0.99s"/><path fill="#62443b" stroke="#62443b" d="M264,330 260,375 260,377 259,377 221,382 224,370 225,369 244,354 247,351 246,349 248,348z" style="--x:12px;--y:107px;--d:1.41s"/><path fill="#fffefb" stroke="#fffefb" d="M88,65 94,69 92,91 92,92 90,95 87,96 77,112 63,128 66,101 78,67z" style="--x:-66px;--y:-91px;--d:1.19s"/><path fill="#5a4b4e" stroke="#5a4b4e" d="M217,49 221,57 225,51 232,65 232,68 212,102 211,102 206,81 203,77 203,74 203,73 204,55z" style="--x:26px;--y:-112px;--d:0.99s"/><path fill="#171a1d" stroke="#171a1d" d="M166,6 167,6 167,7 134,44 127,44 95,41 95,40 97,37 100,37 140,20z" style="--x:-4px;--y:-140px;--d:1.26s"/><path fill="#644a46" stroke="#644a46" d="M127,44 134,44 164,49 146,71 144,71 125,60 119,59 117,56 106,51 126,46z" style="--x:-38px;--y:-116px;--d:1.60s"/><path fill="#6f4843" stroke="#6f4843" d="M90,172 91,172 116,182 116,184 126,212 129,214 129,216 112,221 110,219 107,213 98,188 90,174z" style="--x:-94px;--y:-29px;--d:1.28s"/><path fill="#2f2016" stroke="#2f2016" d="M222,370 175,394 167,396 165,396 143,382 172,377 174,375 177,374 185,375z" clip-path="url(#portrait-circle)" style="--x:37px;--y:105px;--d:1.65s"/><path fill="#91695f" stroke="#91695f" d="M213,205 255,216 255,217 218,244 217,244z" style="--x:116px;--y:28px;--d:0.24s"/><path fill="#2f261d" stroke="#2f261d" d="M142,329 143,329 168,334 173,333 173,334 173,335 142,380 142,331 142,330z" style="--x:-72px;--y:128px;--d:1.35s"/><path fill="#7a5755" stroke="#7a5755" d="M175,125 177,125 217,156 219,159 205,170 204,170 184,153 182,152 182,149 180,149 175,141z" style="--x:0px;--y:-128px;--d:0.65s"/><path fill="#8f6a64" stroke="#8f6a64" d="M248,188 248,189 255,214 255,216 213,205 213,204 222,188z" style="--x:74px;--y:16px;--d:0.75s"/><path fill="#4d3d2f" stroke="#4d3d2f" d="M195,299 196,303 189,332 173,334 173,333 169,299z" style="--x:11px;--y:108px;--d:1.19s"/><path fill="#091416" stroke="#091416" d="M246,70 276,110 249,122 246,72z" style="--x:-6px;--y:-116px;--d:0.80s"/><path fill="#211f1d" stroke="#211f1d" d="M142,331 142,380 141,381 140,381 112,358 112,356 115,356z" style="--x:4px;--y:76px;--d:1.59s"/><path fill="#192023" stroke="#192023" d="M267,24 291,39 248,68 247,68 264,28z" style="--x:-3px;--y:-95px;--d:1.30s"/><path fill="#85685c" stroke="#85685c" d="M168,225 217,244 217,247 209,269 208,269 206,267 185,242 168,226z" style="--x:-37px;--y:69px;--d:0.61s"/><path fill="#fdfdf5" stroke="#fdfdf5" d="M104,116 107,116 106,130 104,132 88,144 85,149 83,150 67,145 66,144 63,131 63,130 85,129z" style="--x:-57px;--y:-80px;--d:1.09s"/><path fill="#8a5f5c" stroke="#8a5f5c" d="M184,181 185,181 186,182 213,204 213,205 161,209 160,208 168,202 183,182z" style="--x:-158px;--y:8px;--d:0.82s"/><path fill="#9a7071" stroke="#9a7071" d="M86,195 105,214 110,219 112,221 112,222 111,222 106,224 94,223 72,226 73,228 71,228 67,226 68,223 77,212z" style="--x:-107px;--y:52px;--d:1.11s"/><path fill="#261f19" stroke="#261f19" d="M135,260 137,260 165,271 165,272 168,297 153,282 152,280 146,280 127,282z" style="--x:-21px;--y:67px;--d:0.86s"/><path fill="#624d48" stroke="#624d48" d="M164,49 165,49 166,49 167,52 203,73 203,74 146,71z" style="--x:2px;--y:-122px;--d:1.28s"/><path fill="#674a40" stroke="#674a40" d="M199,120 226,138 227,138 227,139 243,160 219,159 217,156z" style="--x:101px;--y:-121px;--d:0.96s"/><path fill="#291f1d" stroke="#291f1d" d="M102,245 104,246 114,260 117,261 118,263 126,282 124,282 122,282 121,280 110,278 109,277 89,259 89,258z" style="--x:-81px;--y:74px;--d:0.74s"/><path fill="#222523" stroke="#222523" d="M240,94 227,138 226,138 212,102z" style="--x:33px;--y:-69px;--d:0.59s"/><path fill="#20282b" stroke="#20282b" d="M218,9 249,15 246,20 225,48 219,14 218,10z" style="--x:-15px;--y:-85px;--d:1.30s"/><path fill="#423128" stroke="#423128" d="M271,153 272,153 272,154 268,205 268,206 248,189 248,188 248,186z" style="--x:48px;--y:-51px;--d:0.50s"/><path fill="#5c3e38" stroke="#5c3e38" d="M259,377 250,400 234,400 220,383 221,382z" clip-path="url(#portrait-circle)" style="--x:68px;--y:82px;--d:1.14s"/><path fill="#1d232c" stroke="#1d232c" d="M167,6 194,9 194,11 165,48 167,7z" style="--x:40px;--y:-125px;--d:1.17s"/><path fill="#12171c" stroke="#12171c" d="M246,72 249,122 248,123 227,139 227,138 240,94z" style="--x:-4px;--y:-155px;--d:1.34s"/><path fill="#926864" stroke="#926864" d="M129,216 167,224 168,225 168,226 175,252 174,252 141,226 137,225 137,223 132,221z" style="--x:-94px;--y:72px;--d:0.38s"/><path fill="#846861" stroke="#846861" d="M268,207 286,210 289,214 290,216 283,228 283,232 281,231 264,244 264,241 268,208z" style="--x:67px;--y:55px;--d:0.48s"/><path fill="#19170c" stroke="#19170c" d="M100,349 111,355 112,356 112,358 108,381 96,380 94,376 87,355 88,354z" clip-path="url(#portrait-circle)" style="--x:-109px;--y:57px;--d:1.23s"/><path fill="#9cabc3" stroke="#9cabc3" d="M288,313 304,319 312,336 312,348 322,361 323,365 302,353 302,351 302,349 303,334 292,327 288,319 288,315z" clip-path="url(#portrait-circle)" style="--x:12px;--y:156px;--d:1.54s"/><path fill="#5d433e" stroke="#5d433e" d="M142,330 142,331 115,356 112,356 111,355 102,333 102,332 102,331z" style="--x:-25px;--y:104px;--d:1.07s"/><path fill="#6b4a41" stroke="#6b4a41" d="M168,299 143,329 142,329 130,305 132,304z" style="--x:-86px;--y:88px;--d:1.32s"/><path fill="#4a2f29" stroke="#4a2f29" d="M128,305 130,305 142,329 142,330 102,331 102,330 102,329 109,325 126,307z" style="--x:-141px;--y:65px;--d:1.46s"/><path fill="#252320" stroke="#252320" d="M248,124 255,129 271,150 272,153 271,153 244,160z" style="--x:132px;--y:-56px;--d:0.63s"/><path fill="#6d5048" stroke="#6d5048" d="M198,117 199,120 217,156 177,125 195,118z" style="--x:-2px;--y:-106px;--d:0.41s"/><path fill="#37383b" stroke="#37383b" d="M302,353 323,365 324,367 291,387 290,387z" clip-path="url(#portrait-circle)" style="--x:88px;--y:42px;--d:1.36s"/><path fill="#0e171d" stroke="#0e171d" d="M264,28 247,68 246,70 246,72 240,94 232,68 232,65 234,64z" style="--x:86px;--y:-142px;--d:1.19s"/><path fill="#2a2522" stroke="#2a2522" d="M277,112 278,112 297,149 273,152 273,149z" style="--x:167px;--y:-22px;--d:1.34s"/><path fill="#845753" stroke="#845753" d="M183,182 168,202 160,208 139,196 155,189 158,188z" style="--x:-92px;--y:4px;--d:0.40s"/><path fill="#92746f" stroke="#92746f" d="M268,298 286,316 288,315 288,319 279,356 269,302 267,301z" style="--x:72px;--y:54px;--d:1.33s"/><path fill="#282b25" stroke="#282b25" d="M244,276 267,296 267,297 267,298 249,317z" style="--x:4px;--y:154px;--d:1.01s"/><path fill="#162026" stroke="#162026" d="M161,5 166,6 140,20 100,37 132,13 135,7 138,7 158,7z" clip-path="url(#portrait-circle)" style="--x:-24px;--y:-148px;--d:1.20s"/><path fill="#574a44" stroke="#574a44" d="M255,217 255,218 246,247 218,244z" style="--x:96px;--y:129px;--d:0.91s"/><path fill="#724e46" stroke="#724e46" d="M278,358 275,400 269,400 260,377 260,375z" clip-path="url(#portrait-circle)" style="--x:9px;--y:117px;--d:1.27s"/><path fill="#836158" stroke="#836158" d="M314,179 321,209 321,213 311,223 310,223 304,204 312,181z" style="--x:91px;--y:61px;--d:0.97s"/><path fill="#967b78" stroke="#967b78" d="M288,319 292,327 299,348 302,349 302,351 291,355 279,356z" style="--x:72px;--y:45px;--d:1.68s"/><path fill="#161613" stroke="#161613" d="M112,358 140,381 132,382 131,384 130,384 129,384 114,382 108,381z" clip-path="url(#portrait-circle)" style="--x:-114px;--y:73px;--d:1.39s"/><path fill="#ffffff" stroke="#ffffff" d="M90,95 85,129 63,130 63,128 77,112 87,96z" style="--x:-66px;--y:-51px;--d:0.86s"/><path fill="#0c1619" stroke="#0c1619" d="M194,11 192,38 191,40 166,49 165,49 165,48z" style="--x:26px;--y:-87px;--d:1.17s"/><path fill="#785548" stroke="#785548" d="M168,226 185,242 206,267 178,255 175,252z" style="--x:-3px;--y:112px;--d:0.40s"/><path fill="#74443d" stroke="#74443d" d="M132,221 137,223 137,225 158,252 123,237 123,236 123,233z" style="--x:-146px;--y:67px;--d:0.75s"/><path fill="#131f25" stroke="#131f25" d="M217,11 204,54 191,40 192,38 195,37z" style="--x:4px;--y:-72px;--d:1.30s"/><path fill="#6c504e" stroke="#6c504e" d="M302,351 302,353 290,387 289,388 288,388 279,357 279,356 291,355z" clip-path="url(#portrait-circle)" style="--x:54px;--y:45px;--d:1.72s"/><path fill="#202217" stroke="#202217" d="M271,153 248,186 244,160z" style="--x:91px;--y:-47px;--d:0.77s"/><path fill="#4c382f" stroke="#4c382f" d="M223,338 246,349 247,351 244,354 225,369z" style="--x:20px;--y:147px;--d:0.99s"/><path fill="#151716" stroke="#151716" d="M248,123 248,124 244,160 243,160 227,139z" style="--x:59px;--y:-75px;--d:0.63s"/><path fill="#856a5b" stroke="#856a5b" d="M193,273 194,273 196,298 195,298 166,272z" style="--x:-38px;--y:114px;--d:0.87s"/><path fill="#d1b399" stroke="#d1b399" d="M92,91 123,94 108,114 107,114 92,92z" style="--x:-57px;--y:-100px;--d:1.21s"/><path fill="#66483b" stroke="#66483b" d="M281,187 282,187 296,193 297,194 296,197 286,210 268,207 268,206 268,205 271,204z" style="--x:164px;--y:-6px;--d:1.02s"/><path fill="#896f65" stroke="#896f65" d="M274,268 275,268 287,276 267,297 267,296 264,273 264,272z" style="--x:102px;--y:129px;--d:1.28s"/><path fill="#4a352f" stroke="#4a352f" d="M165,272 166,272 195,298 195,299 169,299 168,299 168,297z" style="--x:15px;--y:81px;--d:0.88s"/><path fill="#3b312b" stroke="#3b312b" d="M132,7 135,7 132,13 100,37 97,37 97,33 105,19 104,17 105,16 130,10z" clip-path="url(#portrait-circle)" style="--x:-77px;--y:-54px;--d:1.22s"/><path fill="#78514a" stroke="#78514a" d="M186,182 221,187 222,188 213,204z" style="--x:34px;--y:-155px;--d:0.81s"/><path fill="#807c8f" stroke="#807c8f" d="M317,339 329,345 340,368 326,368 324,367 323,365 322,361z" clip-path="url(#portrait-circle)" style="--x:141px;--y:86px;--d:1.48s"/><path fill="#33291d" stroke="#33291d" d="M222,338 223,338 225,369 224,370 222,370 223,368 220,366 203,358z" style="--x:21px;--y:168px;--d:1.55s"/><path fill="#051317" stroke="#051317" d="M246,20 247,24 234,64 232,65 225,51 225,48z" style="--x:-21px;--y:-111px;--d:1.33s"/><path fill="#20252b" stroke="#20252b" d="M337,128 337,168 334,167 323,152 322,149 322,148 329,137 331,137 334,129z" style="--x:118px;--y:-27px;--d:0.88s"/><path fill="#6d504b" stroke="#6d504b" d="M279,357 288,388 282,400 275,400 278,358z" clip-path="url(#portrait-circle)" style="--x:75px;--y:61px;--d:1.20s"/><path fill="#8b655b" stroke="#8b655b" d="M106,130 107,130 127,146 111,149 110,149 97,150 104,132z" style="--x:-143px;--y:-74px;--d:1.25s"/><path fill="#886f61" stroke="#886f61" d="M281,231 283,232 282,238 280,249 279,252 279,254 277,255 274,267 264,247 264,244z" style="--x:82px;--y:24px;--d:1.22s"/><path fill="#714741" stroke="#714741" d="M123,237 158,252 158,253 137,260 135,260z" style="--x:-116px;--y:79px;--d:0.53s"/><path fill="#78534a" stroke="#78534a" d="M101,165 102,165 103,165 126,172 117,181 116,182 91,172z" style="--x:-135px;--y:34px;--d:0.88s"/><path fill="#5c382e" stroke="#5c382e" d="M296,201 304,204 310,223 305,228 291,217 290,216 289,214 291,214z" style="--x:153px;--y:-59px;--d:1.08s"/><path fill="#6a4b46" stroke="#6a4b46" d="M217,247 228,283 210,271 209,269z" style="--x:110px;--y:111px;--d:0.75s"/><path fill="#0c1c20" stroke="#0c1c20" d="M218,10 219,14 217,49 204,55 204,54 217,11z" style="--x:-16px;--y:-81px;--d:1.36s"/><path fill="#49372e" stroke="#49372e" d="M315,169 316,169 315,176 315,177 314,179 312,181 307,183 297,194 296,193 293,178 293,177z" style="--x:67px;--y:-60px;--d:0.86s"/><path fill="#754b44" stroke="#754b44" d="M204,170 205,170 221,187 186,182 185,181 197,173z" style="--x:14px;--y:-87px;--d:0.39s"/><path fill="#65443e" stroke="#65443e" d="M116,184 136,195 137,196 129,214 126,212z" style="--x:-119px;--y:-38px;--d:0.57s"/><path fill="#463832" stroke="#463832" d="M246,248 261,270 264,270 264,272 264,273 244,274z" style="--x:105px;--y:125px;--d:0.56s"/><path fill="#c9a080" stroke="#c9a080" d="M104,51 106,51 117,56 119,59 94,69 88,65 88,64 101,55 101,52z" style="--x:-25px;--y:-110px;--d:1.37s"/><path fill="#774d44" stroke="#774d44" d="M137,225 141,226 174,252 159,253 158,253 158,252z" style="--x:-102px;--y:39px;--d:0.75s"/><path fill="#492e2c" stroke="#492e2c" d="M91,239 93,242 102,245 89,258 78,253 78,252 85,239z" style="--x:-165px;--y:31px;--d:0.97s"/><path fill="#574b43" stroke="#574b43" d="M267,298 268,298 267,301 264,328 249,319 249,317z" style="--x:12px;--y:140px;--d:1.25s"/><path fill="#3c322f" stroke="#3c322f" d="M264,244 264,247 264,270 261,270 246,248 246,247z" style="--x:84px;--y:63px;--d:0.51s"/><path fill="#473229" stroke="#473229" d="M217,383 187,400 167,400 167,396 175,394z" clip-path="url(#portrait-circle)" style="--x:20px;--y:84px;--d:1.20s"/><path fill="#605151" stroke="#605151" d="M203,77 206,81 211,102 198,116z" style="--x:-21px;--y:-92px;--d:0.82s"/><path fill="#6d5046" stroke="#6d5046" d="M248,319 249,319 264,328 264,330 248,348z" style="--x:30px;--y:89px;--d:1.58s"/><path fill="#271f1d" stroke="#271f1d" d="M273,149 273,152 292,178 282,187 281,187 272,154 272,153 271,150z" style="--x:90px;--y:-56px;--d:0.50s"/><path fill="#393731" stroke="#393731" d="M264,273 267,296 244,276 244,275 244,274z" style="--x:81px;--y:85px;--d:0.97s"/><path fill="#453428" stroke="#453428" d="M82,33 95,40 95,41 105,49 104,51 101,52 85,53 84,52z" clip-path="url(#portrait-circle)" style="--x:-100px;--y:-68px;--d:1.11s"/><path fill="#8e685e" stroke="#8e685e" d="M330,184 332,187 321,227 317,228 317,226 311,223 321,213 321,209 323,208z" style="--x:77px;--y:-16px;--d:1.03s"/><path fill="#5b4138" stroke="#5b4138" d="M158,253 159,253 165,271 137,260z" style="--x:-8px;--y:72px;--d:0.69s"/><path fill="#50312c" stroke="#50312c" d="M217,383 219,383 213,400 187,400z" clip-path="url(#portrait-circle)" style="--x:44px;--y:121px;--d:1.54s"/><path fill="#603e37" stroke="#603e37" d="M184,153 204,170 197,173 176,162 175,161 175,160z" style="--x:19px;--y:-107px;--d:0.47s"/><path fill="#cba774" stroke="#cba774" d="M78,311 79,311 79,313 96,325 102,330 102,331 102,332 84,333 82,326 79,325z" style="--x:-124px;--y:48px;--d:1.55s"/><path fill="#553732" stroke="#553732" d="M259,377 260,377 269,400 250,400z" clip-path="url(#portrait-circle)" style="--x:-6px;--y:84px;--d:1.58s"/><path fill="#faeecc" stroke="#faeecc" d="M141,382 143,382 165,396 161,398 145,398 144,400 143,400 142,396z" clip-path="url(#portrait-circle)" style="--x:-39px;--y:148px;--d:1.78s"/><path fill="#9d7757" stroke="#9d7757" d="M114,382 129,384 114,400 106,400 110,388z" clip-path="url(#portrait-circle)" style="--x:-93px;--y:89px;--d:1.90s"/><path fill="#514738" stroke="#514738" d="M104,17 105,19 97,33 97,37 95,40 82,33 97,20z" clip-path="url(#portrait-circle)" style="--x:-46px;--y:-132px;--d:1.35s"/><path fill="#574e47" stroke="#574e47" d="M268,208 264,241 255,218 255,217 255,216 255,214 258,215z" style="--x:81px;--y:-18px;--d:0.66s"/><path fill="#7e4e47" stroke="#7e4e47" d="M67,226 71,228 84,239 72,241 59,243 59,242z" style="--x:-132px;--y:16px;--d:1.31s"/><path fill="#5a311a" stroke="#5a311a" d="M78,254 83,274 85,275 84,278 83,278 74,281 69,281 69,279z" style="--x:-60px;--y:36px;--d:1.44s"/><path fill="#171c1d" stroke="#171c1d" d="M319,109 321,109 334,122 336,126 315,126z" style="--x:116px;--y:-33px;--d:1.27s"/><path fill="#453428" stroke="#453428" d="M126,307 109,325 102,329 102,314 105,313z" style="--x:-27px;--y:73px;--d:1.06s"/><path fill="#2f3231" stroke="#2f3231" d="M323,152 334,167 337,168 332,187 330,184 330,178 326,171z" style="--x:90px;--y:3px;--d:1.35s"/><path fill="#6e584b" stroke="#6e584b" d="M210,271 228,283 228,284 214,294z" style="--x:-43px;--y:111px;--d:0.79s"/><path fill="#6f433e" stroke="#6f433e" d="M129,216 132,221 123,233 123,236 122,236 112,222 112,221z" style="--x:-131px;--y:45px;--d:1.07s"/><path fill="#63433a" stroke="#63433a" d="M131,179 132,179 139,181 139,183 155,189 139,196 137,196 136,195 130,182z" style="--x:-93px;--y:21px;--d:0.93s"/><path fill="#f0c8b2" stroke="#f0c8b2" d="M82,172 90,172 90,174 86,195 84,195 84,193 76,189 77,185 79,179z" style="--x:-126px;--y:11px;--d:0.70s"/><path fill="#3e2520" stroke="#3e2520" d="M122,159 124,159 130,166 127,172 126,172 103,165z" style="--x:-96px;--y:12px;--d:1.03s"/><path fill="#92696c" stroke="#92696c" d="M309,263 310,264 305,274 298,275 287,276 275,268 281,265 289,270 301,270 302,267 303,267z" style="--x:88px;--y:106px;--d:0.90s"/><path fill="#603b37" stroke="#603b37" d="M146,285 149,285 147,290 138,296 132,304 130,305 128,305 119,301 119,300 127,295 129,294 137,290z" style="--x:-68px;--y:94px;--d:1.04s"/><path fill="#53352f" stroke="#53352f" d="M219,383 220,383 234,400 213,400z" clip-path="url(#portrait-circle)" style="--x:86px;--y:134px;--d:1.29s"/><path fill="#674d3d" stroke="#674d3d" d="M178,255 206,267 208,269 194,273 193,273z" style="--x:-103px;--y:127px;--d:0.40s"/><path fill="#d2aa7b" stroke="#d2aa7b" d="M72,249 76,250 78,252 78,253 78,254 69,279 66,268 65,264 72,253z" style="--x:-133px;--y:73px;--d:1.58s"/><path fill="#f1d6c4" stroke="#f1d6c4" d="M66,199 69,201 68,223 67,226 65,226 66,224 56,215 65,204z" style="--x:-96px;--y:15px;--d:0.96s"/><path fill="#282220" stroke="#282220" d="M135,260 127,282 126,282 118,263z" style="--x:-89px;--y:19px;--d:1.03s"/><path fill="#9f826c" stroke="#9f826c" d="M91,307 93,307 93,309 102,314 102,329 102,330 96,325 96,322 87,312 87,311z" style="--x:-111px;--y:43px;--d:0.93s"/><path fill="#7b6647" stroke="#7b6647" d="M79,325 82,326 84,333 86,351 88,352 88,354 87,355 81,360z" clip-path="url(#portrait-circle)" style="--x:-10px;--y:119px;--d:1.43s"/><path fill="#464438" stroke="#464438" d="M287,279 293,288 296,308 292,309 288,306z" style="--x:71px;--y:46px;--d:1.04s"/><path fill="#fcf4df" stroke="#fcf4df" d="M63,131 66,144 55,160 52,160 60,134z" style="--x:-152px;--y:-23px;--d:0.88s"/><path fill="#2f1711" stroke="#2f1711" d="M130,384 131,384 142,396 143,400 126,400z" clip-path="url(#portrait-circle)" style="--x:-105px;--y:94px;--d:1.89s"/><path fill="#583b34" stroke="#583b34" d="M168,175 171,175 183,180 184,181 183,182 158,188 168,176z" style="--x:-45px;--y:-83px;--d:0.41s"/><path fill="#926465" stroke="#926465" d="M111,222 104,237 100,237 89,232 106,224z" style="--x:-85px;--y:25px;--d:0.89s"/><path fill="#bd8b71" stroke="#bd8b71" d="M104,132 97,150 85,149 88,144z" style="--x:-128px;--y:-98px;--d:1.42s"/><path fill="#d9b28a" stroke="#d9b28a" d="M67,145 83,150 83,151 83,152 80,153 77,163 75,163 67,146z" style="--x:-130px;--y:-58px;--d:0.82s"/><path fill="#955f4e" stroke="#955f4e" d="M83,151 101,164 101,165 91,172 90,172 85,155 83,154 83,152z" style="--x:-94px;--y:-66px;--d:1.25s"/><path fill="#91685e" stroke="#91685e" d="M71,228 73,228 89,232 100,237 91,239 85,239 84,239z" style="--x:-98px;--y:11px;--d:0.73s"/><path fill="#7d625a" stroke="#7d625a" d="M288,247 295,248 293,249 290,266 284,262 283,253z" style="--x:93px;--y:36px;--d:1.18s"/><path fill="#854e54" stroke="#854e54" d="M111,222 112,222 122,236 121,236 105,237 104,237z" style="--x:-105px;--y:69px;--d:0.85s"/><path fill="#502526" stroke="#502526" d="M95,283 109,283 104,292 94,292 93,292 90,286 90,285z" style="--x:-117px;--y:27px;--d:0.95s"/><path fill="#623e37" stroke="#623e37" d="M117,301 105,313 102,314 93,309 93,307 104,304z" style="--x:-159px;--y:59px;--d:1.19s"/><path fill="#352b29" stroke="#352b29" d="M149,145 169,149 170,151 156,157 155,157 148,147z" style="--x:-106px;--y:-69px;--d:1.06s"/><path fill="#603e38" stroke="#603e38" d="M290,216 291,217 294,229 282,238 283,232 283,228z" style="--x:92px;--y:63px;--d:0.86s"/><path fill="#b17c5b" stroke="#b17c5b" d="M69,283 78,289 78,291 79,296 79,298 77,307 75,306 69,286z" style="--x:-88px;--y:62px;--d:1.18s"/><path fill="#4b3a38" stroke="#4b3a38" d="M127,146 129,147 124,159 122,159 111,149z" style="--x:-98px;--y:-2px;--d:1.29s"/><path fill="#90716a" stroke="#90716a" d="M310,223 311,223 317,226 317,228 305,236 304,236 296,229 305,228z" style="--x:118px;--y:-22px;--d:1.13s"/><path fill="#78553b" stroke="#78553b" d="M101,52 101,55 88,64 85,54 85,53z" style="--x:-19px;--y:-90px;--d:1.26s"/><path fill="#818aa5" stroke="#818aa5" d="M312,336 317,339 322,361 312,348z" clip-path="url(#portrait-circle)" style="--x:91px;--y:62px;--d:1.44s"/><path fill="#f4dbc5" stroke="#f4dbc5" d="M56,215 66,224 65,226 51,228z" style="--x:-143px;--y:-58px;--d:1.51s"/><path fill="#c79c77" stroke="#c79c77" d="M100,333 102,333 100,349 88,354 88,352 93,347z" style="--x:-3px;--y:73px;--d:1.58s"/><path fill="#3e2823" stroke="#3e2823" d="M292,178 293,178 296,193 282,187z" style="--x:151px;--y:37px;--d:1.28s"/><path fill="#3f2b22" stroke="#3f2b22" d="M78,253 89,258 89,259 85,275 83,274 78,254z" style="--x:-131px;--y:31px;--d:1.36s"/><path fill="#eccfa9" stroke="#eccfa9" d="M67,146 75,163 75,164 74,164 63,160 64,151z" style="--x:-88px;--y:-48px;--d:0.91s"/><path fill="#4b311d" stroke="#4b311d" d="M87,355 94,376 88,371 81,360z" clip-path="url(#portrait-circle)" style="--x:-10px;--y:76px;--d:1.57s"/><path fill="#553a2f" stroke="#553a2f" d="M110,149 102,165 101,165 101,164 97,150z" style="--x:-94px;--y:-55px;--d:0.80s"/><path fill="#dab996" stroke="#dab996" d="M129,384 130,384 126,400 114,400z" clip-path="url(#portrait-circle)" style="--x:-34px;--y:62px;--d:1.45s"/><path fill="#2b2626" stroke="#2b2626" d="M142,145 147,145 149,145 148,147 155,157 145,156 139,156 146,147z" style="--x:-128px;--y:-105px;--d:0.91s"/><path fill="#5e584e" stroke="#5e584e" d="M137,0 161,5 158,7 138,7z" clip-path="url(#portrait-circle)" style="--x:-90px;--y:-140px;--d:1.73s"/><path fill="#3b2c28" stroke="#3b2c28" d="M169,149 172,150 175,160 156,157 170,151z" style="--x:-46px;--y:-102px;--d:0.52s"/><path fill="#583a34" stroke="#583a34" d="M175,161 176,162 180,174 165,167 167,164z" style="--x:-75px;--y:-144px;--d:0.42s"/><path fill="#88735c" stroke="#88735c" d="M81,33 82,33 84,52 75,48z" clip-path="url(#portrait-circle)" style="--x:-97px;--y:-36px;--d:1.47s"/><path fill="#61322c" stroke="#61322c" d="M121,236 113,247 112,247 105,237z" style="--x:-88px;--y:19px;--d:1.17s"/><path fill="#35322c" stroke="#35322c" d="M132,146 131,148 138,156 138,157 124,159 129,147z" style="--x:-41px;--y:-92px;--d:1.12s"/><path fill="#58352f" stroke="#58352f" d="M109,277 110,278 110,282 109,283 95,283 87,279z" style="--x:-50px;--y:78px;--d:1.33s"/><path fill="#6c3437" stroke="#6c3437" d="M105,292 107,292 118,299 119,300 119,301 117,301 104,304 104,303z" style="--x:-79px;--y:145px;--d:1.16s"/><path fill="#93737b" stroke="#93737b" d="M304,236 305,236 314,245 314,247 309,249 307,249 301,243z" style="--x:138px;--y:91px;--d:0.79s"/><path fill="#20170b" stroke="#20170b" d="M140,381 141,381 141,382 142,396 131,384 132,382z" clip-path="url(#portrait-circle)" style="--x:-18px;--y:90px;--d:1.90s"/><path fill="#45322c" stroke="#45322c" d="M163,166 165,167 180,174 180,175 171,175 168,175 160,171 160,170z" style="--x:-90px;--y:-144px;--d:0.96s"/><path fill="#7c372b" stroke="#7c372b" d="M74,164 75,164 82,171 82,172 72,174 71,174 67,174 65,173 72,166z" style="--x:-89px;--y:-2px;--d:1.48s"/><path fill="#393a2e" stroke="#393a2e" d="M298,275 293,288 287,279 287,276z" style="--x:39px;--y:62px;--d:1.22s"/><path fill="#be8c68" stroke="#be8c68" d="M83,154 85,155 90,172 82,172 82,171z" style="--x:-70px;--y:7px;--d:0.92s"/><path fill="#6e4b46" stroke="#6e4b46" d="M291,217 305,228 296,229 294,229z" style="--x:165px;--y:11px;--d:0.68s"/><path fill="#714a40" stroke="#714a40" d="M72,241 76,250 72,249 59,244 59,243z" style="--x:-75px;--y:90px;--d:1.10s"/><path fill="#3a2825" stroke="#3a2825" d="M138,156 139,156 145,156 140,158 146,164 145,164 132,166 131,164 138,157z" style="--x:-43px;--y:-78px;--d:0.70s"/><path fill="#92696c" stroke="#92696c" d="M314,247 314,259 310,264 309,263 309,260 309,249z" style="--x:43px;--y:59px;--d:1.04s"/><path fill="#764134" stroke="#764134" d="M72,166 65,173 67,174 63,175 56,174 59,169 60,169z" style="--x:-72px;--y:26px;--d:1.52s"/><path fill="#9b7c64" stroke="#9b7c64" d="M75,48 84,52 85,53 85,54 83,55 72,58z" style="--x:-121px;--y:-80px;--d:1.81s"/><path fill="#55342c" stroke="#55342c" d="M296,197 296,201 291,214 289,214 286,210z" style="--x:97px;--y:-12px;--d:1.27s"/><path fill="#4e3535" stroke="#4e3535" d="M104,246 112,247 113,247 117,261 114,260z" style="--x:-89px;--y:37px;--d:1.15s"/><path fill="#753841" stroke="#753841" d="M94,292 104,292 105,292 104,303z" style="--x:-53px;--y:82px;--d:0.81s"/><path fill="#a7774b" stroke="#a7774b" d="M79,311 87,312 96,322 96,325 79,313z" style="--x:-142px;--y:78px;--d:1.43s"/><path fill="#c27a50" stroke="#c27a50" d="M68,187 69,189 75,189 70,197 66,198 64,188z" style="--x:-60px;--y:-41px;--d:0.94s"/><path fill="#573425" stroke="#573425" d="M63,160 74,164 72,166 60,169z" style="--x:-161px;--y:-37px;--d:1.54s"/><path fill="#241c19" stroke="#241c19" d="M145,164 139,170 135,170 127,172 130,166 132,166z" style="--x:-90px;--y:-31px;--d:0.75s"/><path fill="#edc6b2" stroke="#edc6b2" d="M75,189 76,189 84,193 84,195 70,197z" style="--x:-163px;--y:-7px;--d:0.86s"/><path fill="#675153" stroke="#675153" d="M144,137 145,137 147,145 142,145 132,146 137,141 144,139z" style="--x:-61px;--y:-130px;--d:1.11s"/><path fill="#93623e" stroke="#93623e" d="M63,176 69,182 68,187 64,188 60,181z" style="--x:-117px;--y:-58px;--d:1.05s"/><path fill="#4b3a38" stroke="#4b3a38" d="M172,150 182,152 184,153 175,160z" style="--x:-67px;--y:-82px;--d:0.90s"/><path fill="#dab88a" stroke="#dab88a" d="M66,268 69,279 69,281 69,283 69,286 63,279 64,269z" style="--x:-46px;--y:77px;--d:1.48s"/><path fill="#5c4434" stroke="#5c4434" d="M63,160 60,169 59,169 50,168 50,165z" style="--x:-76px;--y:5px;--d:0.89s"/><path fill="#6d574d" stroke="#6d574d" d="M324,171 326,171 330,178 315,177 315,176z" style="--x:102px;--y:-14px;--d:1.49s"/><path fill="#623137" stroke="#623137" d="M120,290 127,295 119,300 118,299 118,291 114,291z" style="--x:-154px;--y:68px;--d:0.93s"/><path fill="#37231f" stroke="#37231f" d="M138,157 131,164 132,166 130,166 124,159z" style="--x:-80px;--y:-2px;--d:0.85s"/><path fill="#3f2c26" stroke="#3f2c26" d="M145,156 155,157 148,164 146,164 140,158z" style="--x:-70px;--y:-91px;--d:0.57s"/><path fill="#672e37" stroke="#672e37" d="M114,291 118,291 118,299 107,292z" style="--x:-79px;--y:106px;--d:1.26s"/><path fill="#e9b19a" stroke="#e9b19a" d="M93,293 91,306 85,301 85,300z" style="--x:-140px;--y:66px;--d:1.38s"/><path fill="#040b0c" stroke="#040b0c" d="M144,171 150,171 151,178 145,179 143,174z" style="--x:-154px;--y:2px;--d:0.57s"/><path fill="#a79a99" stroke="#a79a99" d="M160,171 168,175 168,176 156,178 156,172z" style="--x:-85px;--y:-65px;--d:0.84s"/><path fill="#5c3835" stroke="#5c3835" d="M279,254 281,264 281,265 275,268 274,268 274,267 277,255z" style="--x:90px;--y:29px;--d:0.77s"/><path fill="#3b2825" stroke="#3b2825" d="M126,172 127,172 129,179 117,181z" style="--x:-157px;--y:21px;--d:0.91s"/><path fill="#57292f" stroke="#57292f" d="M129,287 131,287 129,294 127,295 120,290 120,289z" style="--x:-50px;--y:97px;--d:1.45s"/><path fill="#efd2a8" stroke="#efd2a8" d="M165,396 167,396 167,400 144,400 145,398 161,398z" clip-path="url(#portrait-circle)" style="--x:-20px;--y:91px;--d:1.81s"/><path fill="#171617" stroke="#171617" d="M69,182 70,182 75,182 77,185 76,189 75,189 69,189 68,187z" style="--x:-162px;--y:-49px;--d:0.83s"/><path fill="#d8cec4" stroke="#d8cec4" d="M135,170 139,170 138,175 139,181 132,179z" style="--x:-144px;--y:-50px;--d:1.05s"/><path fill="#955747" stroke="#955747" d="M69,281 74,281 80,283 78,289 69,283z" style="--x:-74px;--y:7px;--d:1.10s"/><path fill="#deab87" stroke="#deab87" d="M81,299 85,301 91,306 91,307 87,311z" style="--x:-32px;--y:83px;--d:1.66s"/><path fill="#89a1c6" stroke="#89a1c6" d="M302,267 301,270 289,270 290,267z" style="--x:123px;--y:107px;--d:0.97s"/><path fill="#61312c" stroke="#61312c" d="M146,280 152,280 153,282 149,285 146,285 139,285z" style="--x:-97px;--y:61px;--d:0.77s"/><path fill="#5d2520" stroke="#5d2520" d="M82,172 79,179 75,178 72,174z" style="--x:-142px;--y:-84px;--d:0.81s"/><path fill="#432f31" stroke="#432f31" d="M148,164 163,166 160,170z" style="--x:-95px;--y:-92px;--d:0.49s"/><path fill="#0d0b0c" stroke="#0d0b0c" d="M135,170 132,179 131,179 129,179 127,172z" style="--x:-82px;--y:-17px;--d:0.59s"/><path fill="#3a3e38" stroke="#3a3e38" d="M299,243 298,247 295,248 288,247 288,244z" style="--x:128px;--y:20px;--d:1.11s"/><path fill="#5b3a32" stroke="#5b3a32" d="M110,278 121,280 122,282 121,283 110,282z" style="--x:-31px;--y:64px;--d:0.94s"/><path fill="#a2bce0" stroke="#a2bce0" d="M279,252 283,253 284,262 281,264 279,254z" style="--x:60px;--y:65px;--d:0.82s"/><path fill="#bac4d5" stroke="#bac4d5" d="M307,249 309,249 309,260 306,260 305,250z" style="--x:149px;--y:17px;--d:1.12s"/><path fill="#f2d2cf" stroke="#f2d2cf" d="M85,291 86,291 93,292 93,293 85,300 85,293 85,292z" style="--x:-27px;--y:75px;--d:1.16s"/><path fill="#855044" stroke="#855044" d="M81,282 90,285 90,286 86,291 85,291 81,283z" style="--x:-112px;--y:74px;--d:0.91s"/><path fill="#4b2826" stroke="#4b2826" d="M122,282 124,282 129,287 120,289 121,283z" style="--x:-44px;--y:132px;--d:0.99s"/><path fill="#adbaba" stroke="#adbaba" d="M288,244 288,247 283,253 279,252 280,249z" style="--x:97px;--y:26px;--d:1.30s"/><path fill="#311a19" stroke="#311a19" d="M139,285 146,285 137,290 133,288z" style="--x:-47px;--y:117px;--d:0.89s"/><path fill="#36221d" stroke="#36221d" d="M150,171 156,172 156,178 151,178z" style="--x:-144px;--y:-61px;--d:1.08s"/><path fill="#9c7651" stroke="#9c7651" d="M50,168 59,169 56,174 54,174 50,171z" style="--x:-90px;--y:-3px;--d:1.43s"/><path fill="#6b5351" stroke="#6b5351" d="M316,169 324,171 315,176z" style="--x:59px;--y:-39px;--d:1.41s"/><path fill="#442c25" stroke="#442c25" d="M171,175 180,175 183,180z" style="--x:-115px;--y:-100px;--d:0.50s"/><path fill="#3d3125" stroke="#3d3125" d="M299,243 301,243 307,249 305,250 298,247z" style="--x:73px;--y:90px;--d:0.78s"/><path fill="#31221c" stroke="#31221c" d="M75,178 79,179 77,185 75,182 70,182 70,181z" style="--x:-114px;--y:52px;--d:1.23s"/><path fill="#9ab0d3" stroke="#9ab0d3" d="M284,262 290,266 290,267 289,270 281,265 281,264z" style="--x:32px;--y:72px;--d:1.11s"/><path fill="#bb8068" stroke="#bb8068" d="M80,283 81,283 85,291 85,292 78,291 78,289z" style="--x:-84px;--y:86px;--d:0.98s"/><path fill="#f6d1ba" stroke="#f6d1ba" d="M85,293 85,300 85,301 81,299 79,298 79,296z" style="--x:-71px;--y:99px;--d:1.60s"/><path fill="#a16546" stroke="#a16546" d="M54,174 56,174 63,175 63,176 60,181z" style="--x:-113px;--y:36px;--d:1.45s"/><path fill="#5c3d3a" stroke="#5c3d3a" d="M143,174 145,179 139,181 138,175z" style="--x:-54px;--y:-72px;--d:0.47s"/><path fill="#4c2629" stroke="#4c2629" d="M131,287 133,288 137,290 129,294z" style="--x:-154px;--y:65px;--d:1.03s"/><path fill="#724d38" stroke="#724d38" d="M67,174 71,174 69,177 70,181 70,182 69,182 63,176 63,175z" style="--x:-152px;--y:58px;--d:1.08s"/><path fill="#68413b" stroke="#68413b" d="M86,279 87,279 95,283 90,285z" style="--x:-130px;--y:21px;--d:1.43s"/><path fill="#794d3d" stroke="#794d3d" d="M83,278 84,278 86,279 90,285 81,282z" style="--x:-77px;--y:127px;--d:0.99s"/><path fill="#b0c7e4" stroke="#b0c7e4" d="M306,260 309,260 309,263 303,267z" style="--x:141px;--y:64px;--d:1.36s"/><path fill="#61312c" stroke="#61312c" d="M90,286 93,292 86,291z" style="--x:-45px;--y:80px;--d:1.14s"/><path fill="#ba8264" stroke="#ba8264" d="M83,278 81,282 81,283 80,283 74,281z" style="--x:-92px;--y:58px;--d:0.94s"/><path fill="#542b23" stroke="#542b23" d="M71,174 72,174 75,178 70,181 69,177z" style="--x:-141px;--y:19px;--d:1.45s"/><path fill="#eceeee" stroke="#eceeee" d="M139,170 144,171 143,174 138,175z" style="--x:-125px;--y:14px;--d:0.96s"/><path fill="#d99a7e" stroke="#d99a7e" d="M78,291 85,292 85,293 79,296z" style="--x:-53px;--y:144px;--d:0.97s"/><path fill="#946564" stroke="#946564" d="M107,213 110,219 105,214z" style="--x:-125px;--y:6px;--d:1.03s"/><path class="grow twinkle" fill="#443e38" stroke="#443e38" d="M255,218 264,241 264,244 246,247z" style="--x:95px;--y:-0px;--d:0.40s;--c:#443e38;--g:#938f8c;--b:6.89s;--t:8.06s"/><path class="grow" fill="#694a44" stroke="#694a44" d="M312,181 304,204 296,201 296,197 297,194 307,183z" style="--x:150px;--y:36px;--d:0.70s"/><path class="grow twinkle" fill="#15191c" stroke="#15191c" d="M276,110 277,110 277,112 273,149 271,150 255,129 248,124 248,123 249,122z" style="--x:27px;--y:-101px;--d:0.77s;--c:#15191c;--g:#777a7b;--b:4.62s;--t:6.36s"/><path class="grow" fill="#7a5351" stroke="#7a5351" d="M121,236 122,236 123,236 123,237 135,260 118,263 117,261 113,247z" style="--x:-57px;--y:44px;--d:0.80s"/><path class="grow twinkle" fill="#1c2225" stroke="#1c2225" d="M315,126 336,126 337,128 334,129 331,137 329,137 322,148z" style="--x:46px;--y:-62px;--d:1.39s;--c:#1c2225;--g:#7b7f81;--b:4.16s;--t:5.66s"/><path class="grow" fill="#192322" stroke="#192322" d="M322,149 323,152 326,171 324,171 316,169 315,169 316,167 299,150z" style="--x:72px;--y:-6px;--d:1.14s"/><path class="grow" fill="#4a3d32" stroke="#4a3d32" d="M217,244 218,244 246,247 246,248 244,274 244,275 228,284 228,283 217,247z" style="--x:52px;--y:161px;--d:1.04s"/><path class="grow" fill="#1e2832" stroke="#1e2832" d="M194,9 218,9 218,10 217,11 195,37 192,38 194,11z" style="--x:73px;--y:-147px;--d:1.26s"/><path class="grow" fill="#4d332d" stroke="#4d332d" d="M155,157 156,157 175,160 175,161 167,164 165,167 163,166 148,164z" style="--x:-147px;--y:-44px;--d:0.54s"/><path class="grow twinkle" fill="#e2b47f" stroke="#e2b47f" d="M59,244 72,249 72,253 65,264z" style="--x:-62px;--y:60px;--d:1.00s;--c:#e2b47f;--g:#eed4b5;--b:3.82s;--t:6.16s"/><path class="grow twinkle" fill="#5c4738" stroke="#5c4738" d="M208,269 209,269 210,271 214,294 214,295 196,298 194,273z" style="--x:-68px;--y:125px;--d:0.62s;--c:#5c4738;--g:#a0948c;--b:5.65s;--t:5.22s"/><path class="grow" fill="#1c0c0c" stroke="#1c0c0c" d="M100,237 104,237 105,237 112,247 104,246 102,245 93,242 91,239z" style="--x:-129px;--y:50px;--d:1.35s"/><path class="grow twinkle" fill="#997471" stroke="#997471" d="M94,223 106,224 89,232 73,228 72,226z" style="--x:-121px;--y:-46px;--d:0.94s;--c:#997471;--g:#c4aead;--b:5.90s;--t:6.28s"/><path class="grow twinkle" fill="#382e22" stroke="#382e22" d="M203,358 220,366 223,368 222,370 185,375 177,374z" style="--x:-38px;--y:114px;--d:1.41s;--c:#382e22;--g:#8c867f;--b:4.65s;--t:7.82s"/><path class="grow twinkle" fill="#7b5c57" stroke="#7b5c57" d="M219,159 243,160 244,160 248,186 248,188 222,188 221,187 205,170z" style="--x:22px;--y:-73px;--d:0.39s;--c:#7b5c57;--g:#b2a09e;--b:5.23s;--t:6.22s"/><path class="grow twinkle" fill="#735750" stroke="#735750" d="M264,247 274,267 274,268 264,272 264,270z" style="--x:67px;--y:41px;--d:0.72s;--c:#735750;--g:#ae9e9a;--b:5.24s;--t:7.46s"/><path class="grow" fill="#805f51" stroke="#805f51" d="M174,252 175,252 178,255 193,273 166,272 165,272 165,271 159,253z" style="--x:-110px;--y:78px;--d:0.80s"/><path class="grow" fill="#85645e" stroke="#85645e" d="M267,301 269,302 279,356 279,357 278,358 260,375 264,330 264,328z" style="--x:67px;--y:57px;--d:1.11s"/><path class="grow twinkle" fill="#4f3a29" stroke="#4f3a29" d="M89,259 109,277 87,279 86,279 84,278 85,275z" style="--x:-69px;--y:51px;--d:1.09s;--c:#4f3a29;--g:#998d83;--b:3.79s;--t:8.32s"/><path class="grow twinkle" fill="#af8a68" stroke="#af8a68" d="M85,54 88,64 88,65 78,67 73,68 73,66 83,55z" style="--x:-50px;--y:-110px;--d:1.22s;--c:#af8a68;--g:#d1bba7;--b:3.68s;--t:7.60s"/><path class="grow twinkle" fill="#966d69" stroke="#966d69" d="M137,196 139,196 160,208 161,209 167,224 129,216 129,214z" style="--x:-92px;--y:51px;--d:0.60s;--c:#966d69;--g:#c2aaa8;--b:6.47s;--t:5.26s"/><path class="grow twinkle" fill="#faf2de" stroke="#faf2de" d="M92,92 107,114 107,116 104,116 85,129 90,95z" style="--x:-44px;--y:-112px;--d:1.21s;--c:#faf2de;--g:#fcf7ec;--b:6.28s;--t:6.38s"/><path class="grow twinkle" fill="#896962" stroke="#896962" d="M287,276 287,279 288,306 288,313 288,315 286,316 268,298 267,298 267,297z" style="--x:76px;--y:55px;--d:1.19s;--c:#896962;--g:#bba8a4;--b:5.57s;--t:5.22s"/><path class="grow" fill="#473a32" stroke="#473a32" d="M248,189 268,206 268,207 268,208 258,215 255,214z" style="--x:141px;--y:-62px;--d:0.76s"/><path class="grow" fill="#6d4b44" stroke="#6d4b44" d="M117,301 119,301 128,305 126,307 105,313z" style="--x:-7px;--y:109px;--d:1.50s"/><path class="grow" fill="#0b141c" stroke="#0b141c" d="M167,7 165,48 165,49 164,49 134,44z" style="--x:-52px;--y:-116px;--d:1.74s"/><path class="grow twinkle" fill="#946564" stroke="#946564" d="M90,174 98,188 107,213 105,214 86,195z" style="--x:-120px;--y:-87px;--d:1.36s;--c:#946564;--g:#c1a6a5;--b:3.76s;--t:5.78s"/><path class="grow" fill="#be836d" stroke="#be836d" d="M65,226 67,226 59,242 56,240 51,228z" style="--x:-79px;--y:-23px;--d:1.21s"/><path class="grow" fill="#26251d" stroke="#26251d" d="M272,154 281,187 271,204 268,205z" style="--x:97px;--y:10px;--d:0.54s"/><path class="grow twinkle" fill="#29262b" stroke="#29262b" d="M232,68 240,94 212,102z" style="--x:79px;--y:-82px;--d:1.35s;--c:#29262b;--g:#838184;--b:6.85s;--t:5.82s"/><path class="grow" fill="#82574b" stroke="#82574b" d="M85,149 97,150 101,164 83,151 83,150z" style="--x:-133px;--y:-13px;--d:1.21s"/><path class="grow" fill="#532c2a" stroke="#532c2a" d="M110,282 121,283 120,289 120,290 114,291 107,292 105,292 104,292 109,283z" style="--x:-111px;--y:38px;--d:0.90s"/><path class="grow twinkle" fill="#1e1d1a" stroke="#1e1d1a" d="M297,149 293,177 293,178 292,178 273,152z" style="--x:94px;--y:-106px;--d:1.07s;--c:#1e1d1a;--g:#7c7c7a;--b:6.17s;--t:8.18s"/><path class="grow twinkle" fill="#0c171d" stroke="#0c171d" d="M249,15 267,24 264,28 234,64 247,24 246,20z" style="--x:25px;--y:-68px;--d:1.41s;--c:#0c171d;--g:#72787c;--b:6.80s;--t:6.30s"/><path class="grow" fill="#7c5b54" stroke="#7c5b54" d="M294,229 296,229 304,236 301,243 299,243 288,244 280,249 282,238z" style="--x:48px;--y:70px;--d:1.14s"/><path class="grow" fill="#3c3431" stroke="#3c3431" d="M211,102 212,102 226,138 199,120 198,117 198,116z" style="--x:-29px;--y:-114px;--d:1.03s"/><path class="grow" fill="#3f2c2e" stroke="#3f2c2e" d="M145,164 146,164 148,164 160,170 160,171 156,172 150,171 144,171 139,170z" style="--x:-146px;--y:-65px;--d:1.03s"/><path class="grow twinkle" fill="#2d221f" stroke="#2d221f" d="M110,149 111,149 122,159 103,165 102,165z" style="--x:-105px;--y:-21px;--d:0.87s;--c:#2d221f;--g:#857f7d;--b:4.81s;--t:6.88s"/><path class="grow twinkle" fill="#614e41" stroke="#614e41" d="M248,319 248,348 246,349 223,338 223,336z" style="--x:-22px;--y:103px;--d:1.18s;--c:#614e41;--g:#a39891;--b:6.24s;--t:5.54s"/><path class="grow" fill="#2f2828" stroke="#2f2828" d="M142,145 146,147 139,156 138,156 131,148 132,146z" style="--x:-88px;--y:-28px;--d:0.79s"/><path class="grow" fill="#543a3a" stroke="#543a3a" d="M168,176 158,188 155,189 139,183 139,181 145,179 151,178 156,178z" style="--x:-117px;--y:-65px;--d:0.35s"/><path class="grow twinkle" fill="#212323" stroke="#212323" d="M310,67 332,113 334,122 321,109 318,104z" style="--x:79px;--y:-97px;--d:1.64s;--c:#212323;--g:#7e7f7f;--b:6.14s;--t:7.76s"/><path class="grow twinkle" fill="#d18b7a" stroke="#d18b7a" d="M93,292 94,292 104,303 104,304 93,307 91,307 91,306 93,293z" style="--x:-39px;--y:61px;--d:1.23s;--c:#d18b7a;--g:#e4bcb2;--b:6.52s;--t:5.32s"/><path class="grow" fill="#2e2e23" stroke="#2e2e23" d="M298,247 305,250 306,260 303,267 302,267 290,267 290,266 293,249 295,248z" style="--x:57px;--y:48px;--d:1.31s"/><path class="grow twinkle" fill="#27231f" stroke="#27231f" d="M173,335 174,375 172,377 143,382 141,382 141,381 142,380z" style="--x:-44px;--y:152px;--d:1.61s;--c:#27231f;--g:#827f7d;--b:6.82s;--t:5.50s"/><path class="grow" fill="#9e734e" stroke="#9e734e" d="M102,333 111,355 100,349z" style="--x:-63px;--y:108px;--d:1.04s"/><path class="grow twinkle" fill="#625050" stroke="#625050" d="M191,40 204,54 204,55 203,73 167,52 166,49z" style="--x:10px;--y:-75px;--d:1.54s;--c:#625050;--g:#a49a9a;--b:4.76s;--t:7.16s"/><path class="grow" fill="#e9cba2" stroke="#e9cba2" d="M79,298 81,299 87,311 87,312 79,311 78,311 77,307z" style="--x:-137px;--y:51px;--d:0.96s"/><path class="grow twinkle" fill="#d9b282" stroke="#d9b282" d="M102,332 102,333 100,333 93,347 88,352 86,351 84,333z" style="--x:-58px;--y:50px;--d:1.60s;--c:#d9b282;--g:#e9d2b6;--b:6.72s;--t:6.28s"/><path class="grow" fill="#29261d" stroke="#29261d" d="M168,299 169,299 173,333 168,334 143,329z" style="--x:-10px;--y:92px;--d:1.37s"/><path class="grow twinkle" fill="#0d1411" stroke="#0d1411" d="M292,327 303,334 302,349 299,348z" style="--x:17px;--y:116px;--d:1.44s;--c:#0d1411;--g:#737775;--b:6.74s;--t:6.94s"/><path class="grow twinkle" fill="#e7cfa7" stroke="#e7cfa7" d="M66,144 67,145 67,146 64,151 63,160 50,165 52,160 55,160z" style="--x:-75px;--y:-55px;--d:1.57s;--c:#e7cfa7;--g:#f1e3cc;--b:4.66s;--t:6.22s"/><path class="grow" fill="#b07054" stroke="#b07054" d="M83,152 83,154 82,171 75,164 75,163 77,163 80,153z" style="--x:-75px;--y:9px;--d:0.78s"/><path class="grow" fill="#623d3a" stroke="#623d3a" d="M84,239 85,239 78,252 76,250 72,241z" style="--x:-89px;--y:-19px;--d:1.03s"/><path class="grow" fill="#63433a" stroke="#63433a" d="M197,173 185,181 184,181 183,180 180,175 180,174 176,162z" style="--x:-97px;--y:-75px;--d:0.92s"/><path class="grow" fill="#cc8d87" stroke="#cc8d87" d="M84,195 86,195 77,212 68,223 69,201 66,199 66,198 70,197z" style="--x:-131px;--y:-34px;--d:1.29s"/><path class="grow twinkle" fill="#aa8278" stroke="#aa8278" d="M123,94 124,94 159,114 170,123 108,114z" style="--x:-36px;--y:-160px;--d:1.01s;--c:#aa8278;--g:#ceb6b1;--b:4.20s;--t:5.46s"/><path class="grow" fill="#452c23" stroke="#452c23" d="M222,370 224,370 221,382 220,383 219,383 217,383 175,394z" style="--x:-26px;--y:74px;--d:1.72s"/><path class="grow" fill="#0b171d" stroke="#0b171d" d="M219,14 225,48 225,51 221,57 217,49z" style="--x:-47px;--y:-145px;--d:1.34s"/><path class="grow" fill="#502b25" stroke="#502b25" d="M315,177 330,178 330,184 323,208 321,209 314,179z" style="--x:74px;--y:-32px;--d:0.84s"/><path class="grow" fill="#735450" stroke="#735450" d="M107,130 144,137 144,139 137,141 132,146 129,147 127,146z" style="--x:-152px;--y:-68px;--d:1.31s"/><path class="grow" fill="#442322" stroke="#442322" d="M146,280 139,285 133,288 131,287 129,287 124,282 126,282 127,282z" style="--x:-54px;--y:93px;--d:0.88s"/><path class="grow twinkle" fill="#060e16" stroke="#060e16" d="M291,39 309,63 308,63 248,68z" style="--x:84px;--y:-57px;--d:1.50s;--c:#060e16;--g:#6f7378;--b:4.11s;--t:7.40s"/><path class="grow" fill="#49342b" stroke="#49342b" d="M129,179 131,179 130,182 136,195 116,184 116,182 117,181z" style="--x:-69px;--y:-66px;--d:0.94s"/><path class="grow twinkle" fill="#493129" stroke="#493129" d="M153,282 168,297 168,299 132,304 138,296 147,290 149,285z" style="--x:-114px;--y:114px;--d:0.97s;--c:#493129;--g:#958883;--b:6.99s;--t:5.72s"/><path class="grow" fill="#7c5f5f" stroke="#7c5f5f" d="M145,137 171,142 175,141 180,149 182,149 182,152 172,150 169,149 149,145 147,145z" style="--x:-27px;--y:-155px;--d:0.90s"/><path class="grow twinkle" fill="#92625e" stroke="#92625e" d="M321,227 314,245 305,236 317,228z" style="--x:95px;--y:21px;--d:0.73s;--c:#92625e;--g:#c0a4a2;--b:3.77s;--t:8.36s"/><path class="grow twinkle" fill="#493b2e" stroke="#493b2e" d="M95,41 127,44 126,46 106,51 104,51 105,49z" style="--x:-9px;--y:-140px;--d:1.22s;--c:#493b2e;--g:#958d86;--b:5.41s;--t:6.50s"/>
+                    </svg>
                     <div class="details">
-                        <div class="name">
-                            <div class="first">tim</div>
-                            <div class="last">elsass</div>
+                        <div class="name" role="img" aria-label="Tim Elsass">
+                            <div class="first"><span class="letters"><span style="--i:0">t</span><span style="--i:1">i</span><span style="--i:2">m</span></span></div>
+                            <div class="last"><span class="letters"><span style="--i:3">e</span><span style="--i:4">l</span><span style="--i:5">s</span><span style="--i:6">a</span><span style="--i:7">s</span><span style="--i:8">s</span></span></div>
                         </div>
                         <div class="profession">
                             Senior Agentic Engineer
@@ -227,7 +68,745 @@ section {
                     </div>
                 </div>
             </section>
+            <a class="scroll-down" href="#portfolio">
+                <span>View My Work</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
+            </a>
+        </article>
+
+        <article id="portfolio">
+            <div class="spill" aria-hidden="true"><svg></svg></div>
+            <header>
+                <h2 class="title">Portfolio</h2>
+            </header>
+            <section>
+                <div class="button-group filters filters-button-group">
+                    <button class="button is-checked" data-filter="*">All</button>
+                    <button class="button" data-filter=".ai">AI</button>
+                    <button class="button" data-filter=".video">Video</button>
+                    <button class="button" data-filter=".js-dev">JavaScript</button>
+                    <button class="button" data-filter=".php-dev">PHP</button>
+                    <button class="button" data-filter=".design">Design</button>
+                    <button class="button" data-filter=".opensource">Open Source Projects</button>
+                </div>
+                <div class="grid">
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai">
+                        <div class="grid-title">
+                            Telemetrix
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="./img/telemetrix.svg" class="gallery-lightbox" data-glightbox="title: Telemetrix; descPosition: right; description: .gallery-item-custom-desc21">
+                                <img src="./img/telemetrix.svg" alt="Telemetrix illustration" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc21">
+                            <p>Telemetrix is a dashboard that shows how AI is being used across an engineering team.  When AI helpers take on real work, it's important to know what they're doing, and Telemetrix puts that in one place.</p>
+                            <p>At a glance you can see which jobs are running, which requests they belong to, how long they take, how often they succeed, and what they cost.  You can also start new AI work, see what's waiting for a person to review, and arrange the dashboard around what matters most to you.  It takes the guesswork out of where AI is helping, and where it needs some attention.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Kinetix
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/niyrPi-B51U" class="gallery-lightbox" data-glightbox="title: Kinetix; descPosition: left; description: .gallery-item-custom-desc22">
+                                <img src="./img/kinetix.svg" alt="Kinetix illustration" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc22">
+                            <p>Kinetix is a custom built website management system, created to move away from WordPress.  Teams can write pages, build them visually, preview the result, and move approved content to the live site without needing a developer for every change.</p>
+                            <p>What makes it different is that AI is part of the process.  Describe a design you have in mind, and AI creates a mockup you can comment on, revise, and approve.  It also helps create product requirements documents (PRDs), which explain what should be built and why, and then turns an approved one into a plan the team can work from.  People make the decision at each step, and AI takes care of the heavy lifting in between.</p>
+                            <p>The video is a full walkthrough of Kinetix, and runs about 30 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai">
+                        <div class="grid-title">
+                            Engineering Standards
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="./img/engineering-standards.svg" class="gallery-lightbox" data-glightbox="title: Engineering Standards; descPosition: right; description: .gallery-item-custom-desc23">
+                                <img src="./img/engineering-standards.svg" alt="Engineering Standards illustration" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                            <a href="./img/engineering-standards-home.webp" class="gallery-lightbox" data-glightbox="title: Documentation Site; descPosition: right; description: .gallery-item-custom-desc24" hidden></a>
+                            <a href="./img/engineering-standards-skill.webp" class="gallery-lightbox" data-glightbox="title: Skill Introduction; descPosition: right; description: .gallery-item-custom-desc25" hidden></a>
+                            <a href="./img/engineering-standards-technical.webp" class="gallery-lightbox" data-glightbox="title: Technical Documentation; descPosition: right; description: .gallery-item-custom-desc26" hidden></a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc24">
+                            <p>The handbook also publishes itself.  Every time an approved change is made, a full documentation website is automatically built and released, including pages created straight from the skills we've documented.  A skill is a step by step guide that teaches an AI assistant how to do a job, so people are always reading about the same skills the AI is using.  Everything is searchable, and the home page points people to what they need.</p>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc25">
+                            <p>Every skill gets its own page that starts with an introduction to what it does and when it helps.  This one is called "adversarial-review".  Before finished work is shared, it has several different AI reviewers try to find problems with it, so mistakes are caught early.</p>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc26">
+                            <p>For anyone who wants the details, each skill also has a technical page.  The written guide is turned into an easy to read page, and its flowcharts are drawn automatically from simple text, so nobody has to draw or export a picture when the steps change.</p>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc23">
+                            <p>Engineering Standards is a shared handbook for how an engineering organization works.  It covers how an idea becomes a finished product, what good quality and security look like, who takes care of what, and how people can grow in their careers.</p>
+                            <p>What makes it special is that it's written for both people and AI.  The same handbook gives AI assistants their rules and step by step guides, so they work the way the team does instead of making it up as they go.  Work has to pass checks along the way, people stay accountable for the results, and lessons learned go back into the handbook so the next project goes a little smoother.</p>
+                            <p>It also builds and releases its own documentation website automatically, using the same skills the AI assistants follow.  Continue to the next slides to take a look.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai js-dev">
+                        <div class="grid-title">
+                            API Docs
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="./img/api-docs-catalog.webp" class="gallery-lightbox" data-glightbox="title: API Docs; descPosition: right; description: .gallery-item-custom-desc33">
+                                <img src="./img/api-docs-catalog.webp" alt="API Docs catalog of services" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                            <a href="./img/api-docs-endpoint.webp" class="gallery-lightbox" data-glightbox="title: Trying It Out; descPosition: right; description: .gallery-item-custom-desc34" hidden></a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc33">
+                            <p>APIs are how different pieces of software talk to each other.  API Docs puts the instructions for all of the organization's APIs in one place, so people can find the one they need and see how to use it.</p>
+                            <p>It was built with Angular, and the whole interface was created from a single AI prompt, using the skills in our engineering handbook that were built to make development easier.  The groundwork came first: making sure every API in the organization was described in a standard format called OpenAPI.</p>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc34">
+                            <p>Each action has its own page that explains what it does and what information it needs.  People can also try it right there and see how it works, without setting up any other tools.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Connecting AI to Jira
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/ERDT2Oj9Wqc" class="gallery-lightbox" data-glightbox="title: Connecting AI to Jira; descPosition: right; description: .gallery-item-custom-desc27">
+                                <img src="./img/video-cursor-jira.webp" alt="Connecting AI to Jira video" style="height: 169px; margin-top: 38px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc27">
+                            <p>Jira is where many teams keep track of their work.  In this video I connect it to Cursor, an AI coding assistant, so the two can work together.</p>
+                            <p>The AI finds the work assigned to me, explains what needs to be done, suggests a solution, and marks it as finished, all without jumping back and forth between tools.  It runs about 19 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Finding and Fixing Errors with AI
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/NA-siasSY5c" class="gallery-lightbox" data-glightbox="title: Finding and Fixing Errors with AI; descPosition: right; description: .gallery-item-custom-desc28">
+                                <img src="./img/video-cursor-rollbar.webp" alt="Finding and Fixing Errors with AI video" style="height: 169px; margin-top: 38px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc28">
+                            <p>Rollbar is a service that keeps a record of errors happening in an app or website.  In this video I connect it to Cursor, an AI coding assistant, so the AI can see what's going wrong.</p>
+                            <p>From there it tracks down a real issue and fixes it with very little effort from me.  It runs about 11 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Teaching AI New Skills
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/RHFsLzvAOgo" class="gallery-lightbox" data-glightbox="title: Teaching AI New Skills; descPosition: right; description: .gallery-item-custom-desc29">
+                                <img src="./img/video-skill-write.svg" alt="Teaching AI New Skills video" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc29">
+                            <p>A skill is a step by step guide that teaches an AI assistant how to do a job.  This video shows a skill called "skill-write", which helps you write new ones.</p>
+                            <p>I talk through what it does, and then use it to create a brand new skill on the spot that sorts through reported errors.  It runs about 18 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Creating Tickets with AI
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/Jfn2UoYoMYA" class="gallery-lightbox" data-glightbox="title: Creating Tickets with AI; descPosition: right; description: .gallery-item-custom-desc30">
+                                <img src="./img/video-ticket-create.svg" alt="Creating Tickets with AI video" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc30">
+                            <p>A good work request explains what is needed, why it matters, what success looks like, and what it depends on.  This video shows a skill called "ticket-create" that turns a simple description into a complete request with all four.</p>
+                            <p>If something is missing, the AI asks instead of guessing.  It runs about 8 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Automated Storypointing
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://www.youtube.com/watch?v=UKRE5bDrzTE" class="gallery-lightbox" data-glightbox="title: Automated Storypointing; descPosition: right; description: .gallery-item-custom-desc31">
+                                <img src="./img/video-storypoints.svg" alt="Automated Storypointing video" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc31">
+                            <p>Story points are a way for teams to size up how much effort a piece of work will take.  Agreeing on them usually means talking through each request, one at a time, in a weekly planning meeting.</p>
+                            <p>This automation takes that off everyone's plate.  AI finds the work that hasn't been sized yet, looks into what it involves, sets the points, and leaves a note explaining why.  It was used to fully automate storypointing across the company for all departments, which cut down the time spent in weekly sprint planning meetings and gave people more time to get things done.  The video runs about 25 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item ai video">
+                        <div class="grid-title">
+                            Resolving Security Issues with AI
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #12202a;">
+                            <a href="https://youtu.be/ctlR9YdC4WI" class="gallery-lightbox" data-glightbox="title: Resolving Security Issues with AI; descPosition: right; description: .gallery-item-custom-desc32">
+                                <img src="./img/video-red-team.svg" alt="Resolving Security Issues with AI video" style="height: 300px; object-fit: cover;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc32">
+                            <p>A "red team" is a group that acts like an attacker, looking for weak spots in a company's systems so they can be fixed before someone with bad intentions finds them.</p>
+                            <p>I led a major project to resolve hundreds of security issues the red team reported.  Work that was expected to take months was completed in just a couple of weeks.  This video is from an engineering all hands meeting, and runs about 16 minutes.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design js-dev">
+                        <div class="grid-title">
+                            Animated Block Quote Design
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #2b2b2b;">
+                            <a href="./quote" class="gallery-lightbox" data-glightbox="title: Animated Block Quote Design; descPosition: right; description: .gallery-item-custom-desc19; ">
+                                <img src="./img/quote-image.png" alt="image" style="margin: -22px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc19">
+                            <p>As part of showing design skill I was provided with a static image, and asked to code it with HTML, CSS, and JavaScript.  The image can be seen in the portfolio, and this is the final product.  I created a bokeh effect with slight movement using JavaScript, and a star field generated using boxshadows in CSS.  The quote doesn't include any additional elements(other than the dynamically created ones via JS), and is styled by simply adding a single class to the standard blockquote structure.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item js-dev opensource">
+                        <div class="grid-title">
+                            Jasmine Test Runner
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #8a4182;">
+                            <a href="./img/jasmine-test-runner.png" class="gallery-lightbox" data-glightbox="title: Jasmine Test Runner for WordPress; description: .gallery-item-custom-desc1">
+                                <img src="./img/jasmine-logo.png" alt="image" style="margin: -200px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc1">
+                            <p>This is a WordPress plugin for the Jasmine JavaScript testing framework.  This plugin allows developers to run their Jasmine unit tests in the WordPress dashboard, so they can get visual confirmation of passing/failing tests without the need to run CLI.  This was predominately developed for use in conjunction with the BoldGrid SEO plugin, which was heavily reliant on JavaScript, and I wanted to provide a way for a normal user as well as a developer to run the unit tests before we publish the code for release to the public which had code coverage of all the functionality of the plugin.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design js-dev php-dev opensource">
+                        <div class="grid-title">
+                            BoldGrid Crio
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #151515;">
+                            <a href="./img/crio-inside.webp" class="gallery-lightbox" data-glightbox="title: BoldGrid Crio; descPosition: left; description: .gallery-item-custom-desc7">
+                                <img src="./img/boldgrid-crio.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc7">
+                            <p>This was the flagship theme for a company called BoldGrid.  My goal with this theme was to ensure that it had partiy with the top WordPress themes in paid and free marketplaces.  Aside from this the theme is ran based on configuration options, and can be fully customized to generate new themes by simply changing a couple of settings in a config file.  Things like color palettes can be automatically generated and applied, font-sizes, header and footer layouts, blog designs, and much more.  The majority of time invested in this project went into creating options in the WordPress customizer using the customizer's JavsScript API.  Many custom controls were created to give end users fine grain control over all of their website design choices.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item js-dev opensource">
+                        <div class="grid-title">
+                            PostCSS Plugins
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/postcss-pseudo-elements.png" class="gallery-lightbox" data-glightbox="title: PostCSS Plugins; descPosition: right; description: .gallery-item-custom-desc13">
+                                <img src="./img/postcss-logo.svg" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc13">
+                            <p>PostCSS is a tool to transform CSS using JavaScript.  It's extremely useful for correcting/enforcing specific CSS styles, and for creating dynamically generated styles from user input.  As I worked with PostCSS I ran into some needs for additional rules to enforce, and bugs with some existing libraries.  Here's some of the work I've done with PostCSS:</p>
+                                <p><a href="https://github.com/timelsass/postcss-pseudo-element-cases">postcss-pseudo-element-cases</a><br>PostCSS plugin to format pseudo-element casing.</p>
+                                <p><a href="https://github.com/timelsass/postcss-pseudo-element-colons">postcss-pseudo-element-colons</a><br>PostCSS plugin to format single or double colon notation on pseudo elements.</p>
+                                <p><a href="https://github.com/timelsass/postcss-hash-classname">postcss-hash-classname</a><br>PostCSS plugin to append hash strings to class names.</p>   
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design js-dev">
+                        <div class="grid-title">
+                            Dynamic Cards
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #2b2b2b;">
+                            <a href="./design.html" class="gallery-lightbox" data-glightbox="title: Dynamic Cards; descPosition: right; description: .gallery-item-custom-desc20; ">
+                                <img src="./img/color-cards.png" alt="image" style="margin: -22px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc20">
+                            <p>A simple example to show an understanding of using data from multiple endpoints to create dynamic content with JavaScript.  Each refresh creates a card with a different color palette selection, profession, name, images, ect.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item php-dev js-dev opensource">
+                        <div class="grid-title">
+                            Customizer Social Icons
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/customizer-social-icons.png" class="gallery-lightbox" data-glightbox="title: Customizer Social Icons; descPosition: right; description: .gallery-item-custom-desc3">
+                                <img src="./img/customizer-social-icons.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc3">
+                            <p>Customizer Social Icons aims to bring one of the most implemented features across websites into your WordPress Customizer. It helps to bridge the gap of not having a native Social Media Icon tool available in WordPress directly, and gives you the features you need without the overhead of a clunky non-native interface.</p>
+                            <p>You can control the style of icon, colors, size, and spacing of your icons to fit your website’s needs hassle free inside of the WordPress Customizer. Any of your social media network urls found in your menus will automatically be transformed into the corresponding social media icons for you.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Ride It Out by Knapp Consultants
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/ride-it-out-book-cover.png" class="gallery-lightbox" data-glightbox="title: Ride It Out by Knapp Consultants; descPosition: left; description: .gallery-item-custom-desc4">
+                                <img src="./img/ride-it-out-book-cover.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc4">
+                            <p>This design was created for a publishing and employee training company called Knapp Consultants.  They approached me to design a few book cover designs for their materials.  This is one of them entitled, “When the Going Gets Tough.. Ride It Out!”  They wanted something colorful, and meaningful to add as a preview on their website.  Knapp Consultants was trying to have something that was kind of silly, but still relevant for the topic of the book.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Sundog Music and Audio
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #e96a0b;">
+                            <a href="./img/sundog-music-and-audio.jpg" class="gallery-lightbox" data-glightbox="title: Sundog Music and Audio Branding; description: .gallery-item-custom-desc5">
+                                <img src="./img/sundog-music-and-audio.jpg" alt="image" style="margin: -166px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc5">
+                            <p>This was a logo designed for Sundog Music and Audio in Yorktown, Virginia.  The image was created primarily for their facebook page initially, but became a part of their branding after receiving it.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Off The Grid Campgrounds
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/off-the-grid-campgrounds.png" class="gallery-lightbox" data-glightbox="title: Off The Grid Campgrounds Logo and T-Shirt Design; descPosition: right; description: .gallery-item-custom-desc6">
+                                <img src="./img/off-the-grid-campgrounds.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc6">
+                            <p>This logo was designed for a campsite called Off The Grid Campgrounds in West Virginia.  The goal was to capture all they had to offer, and have a natural earthy feel to it.  The logo encompasses their main focus, which is renewable energy sources, and camping in nature.  The logo was used to print onto t-shirts for the campground employees and to sell in the gift shop.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item php-dev js-dev opensource">
+                        <div class="grid-title">
+                            BoldGrid SEO
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/boldgrid-seo-screenshot.png" class="gallery-lightbox" data-glightbox="title: BoldGrid SEO; descPosition: left; description: .gallery-item-custom-desc10">
+                                <img src="./img/boldgrid-seo.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc10">
+                            <p>This plugin was developed for a company called BoldGrid.  The primary focus of this plugin was to provide a feature packed SEO plugin that had a lightweight and easy to use interface that still gave clients all the right tools to ensure they are writing great content for climbing up the SERPs.  This plugin was mostly designed using JavaScript and some light PHP usage, and provide realtime insights and feedback on the content being written.  The plugin itself was also written to be fully covered by unit testing, which helped when identifying bugs, and when fixing or creating new features for it.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item php-dev">
+                        <div class="grid-title">
+                            BoldGrid Extension for Plesk
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/boldgrid-plesk.png" class="gallery-lightbox" data-glightbox="title: BoldGrid Extension for Plesk; descPosition: right; description: .gallery-item-custom-desc8">
+                                <img src="./img/plesk-logo.jpg" alt="image" style="margin: -235px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc8">
+                            <p>I was called into this project to help get it to it's deadline as there were delays with the group working on it.  My main objective was to provide front-end design, and help with wrapping up any code that I could.  This project was unique in terms of JavaScript development as I was forced to use the Prototype library that Plesk uses for modifying the frontend components.  Prototype is an older library that is seldomly used in newer projects today.  This was my first time working on a Plesk extension, but they provided detailed documentation that made most things very easy to understand.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            AccountsBiz Plus Branding
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/accounts-business-plus.png" class="gallery-lightbox" data-glightbox="title: AccountsBiz Plus Branding; description: .gallery-item-custom-desc9">
+                                <img src="./img/accounts-business-plus.png" alt="image" style="margin: -182px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc9">
+                            <p>I was contacted by this customer to create a design to his specifications   There were many requirements from the fonts to be used to the colors to incorporate   This didn’t allow for much creative flow in my process, but the customer was completely satisfied with the work.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Yorktown Trading Post Branding
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/yorktown-trading-post-logo-design.png" class="gallery-lightbox" data-glightbox="title: Yorktown Trading Post Branding; description: .gallery-item-custom-desc11">
+                                <img src="./img/yorktown-trading-post-logo-design.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc11">
+                            <p>This logo was designed to be digitized for embroidery as a patch, and also for vinyl stickers.  The logo was used throughout their rebranding, and brought life to the once logoless company.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item js-dev opensource">
+                        <div class="grid-title">
+                            wp-textdomain
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./img/wp-textdomain.png" class="gallery-lightbox" data-glightbox="title: wp-textdomain; descPosition: right; description: .gallery-item-custom-desc12">
+                                <img src="./img/wp-textdomain.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc12">
+                            <p>This JavaScript library was created to lint and fix textdomain usage in PHP files by WordPress plugins and themes.  This was created as part of build system I developed for streamlining WordPress theme development and production.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Mediavine Pure CSS Logo
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: white;">
+                            <a href="./logo" class="gallery-lightbox" data-glightbox="title: Mediavine Pure CSS Logo; descPosition: right; description: .gallery-item-custom-desc2">
+                                <img src="./img/mediavine-logo.jpg" alt="image" style="margin: -200px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc2">
+                            <p>Sometimes I like to challenge myself in designing different aspects of a project, and one area I like to experiment with is with logo implementations.  As part of a optimization of a site, it's important to reduce as many external resources as possible, and also optimize any assets you have displayed.  By rendering a logo in pure CSS format, you can often times save a few bytes throughout pageloads which can really add up.  This is an example of a logo for the company "Mediavine", which focuses on full service ad management software for WordPress.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Jupiter Computer Website
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: black;">
+                            <a href="./img/jupiter-computers-website.png" class="gallery-lightbox" data-glightbox="title: Jupiter Computers Website; description: .gallery-item-custom-desc14">
+                                <img src="./img/jupiter-computers-website.png" alt="image" style="margin: -200px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc14">
+                            <p>This was a website designed for a Newport News, Virginia company called Jupiter Computers.  It was created using WordPress.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item js-dev">
+                        <div class="grid-title">
+                            JS Perf Pen
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #611cee;">
+                            <a href="./img/js-perf-pen.png" class="gallery-lightbox" data-glightbox="title: JS Perf Pen; descPosition: right; description: .gallery-item-custom-desc15">
+                                <img src="./img/js-perf-pen.png" alt="image" style="margin: -200px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc15">
+                            <p>This experiment came about when JSPerf was shut down, and I no longer had a way to compare JavaScript functionality performance.  I created a simple benchmarking site using CodePen so others could fork it.  The text entry fields have complete support for custom coding ligatures as that's what I use when I code, and JS linting built in to ensure the code executes properly.  The pen did what I needed, so I never came back to work on it further, but it can be used on <a href="https://codepen.io/times/full/rQGmpP">CodePen</a></p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Attitude is Everything
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #611cee;">
+                            <a href="./img/attitude-is-everything.png" class="gallery-lightbox" data-glightbox="title: Attitude is Everything by Knapp Consultants; descPosition: left; description: .gallery-item-custom-desc16">
+                                <img src="./img/attitude-is-everything.png" alt="image" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc16">
+                            <p>Attitude is Everything was a project that was created by the group Knapp Consultants. I was approached for this design, and given the opportunity to work on the project for them. Knapp Consultants wanted something simple, yet complex, and with a little bit of coloration in it, but nothing blinding. This description seemed like it was full of conflicting ideas when present, so I went ahead and began designing the cover right away. This is the end result of “Attitude is Everything.”  This was the first cover I had done for the company, and eventually led to many more book design covers for them and other authors under the same publisher.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item opensource js-dev">
+                        <div class="grid-title">
+                            WP License Compatibility
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #2b2b2b;">
+                            <a href="./img/wp-license-compatibility.png" class="gallery-lightbox" data-glightbox="title: WP License Compatibility; descPosition: right; description: .gallery-item-custom-desc17">
+                                <img src="./img/wp-license-compatibility.png" alt="image" style="margin: -200px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc17">
+                            <p>This is a library that was created to help the WordPress Theme Review Team scan themes and find any conflicting licenses against WordPress' GPL license.  The library has all known license types and data for their long form known names, multiple known sources of URIs used to document them, SPDX identifiers, flags for deprecated identifiers, and a comprehensive list of alternative identifers commonly used.  The list's data was not found anywhere collectively on the internet, and compiles data from multiple different sources and webscrapes.  This gave a way to scan for incorrect data in plugins and themes hosted in the official WordPress directory.</p>
+                        </div>
+                    </div>
+
+                    <!-- GRID ITEM -->
+                    <div class="grid-item design">
+                        <div class="grid-title">
+                            Apollo Taxi Branding
+                        </div>
+                        <div class="grid-lightbox-container" style="background-color: #2b2b2b;">
+                            <a href="./img/apollo-taxi-logo.png" class="gallery-lightbox" data-glightbox="title: Apollo Taxi Branding; descPosition: right; description: .gallery-item-custom-desc18">
+                                <img src="./img/apollo-logo-main.png" alt="image" style="margin: -250px 0;" loading="lazy" />
+                            </a>
+                        </div>
+                        <div class="gallery-item-desc gallery-item-custom-desc18">
+                            <p>The branding for the Apollo Taxi service in Newport News, Virginia was used on business cards, signs, and most importantly as vinyl decals to identify their fleet of vehicles.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="grid-item php-dev opensource">
+                        <div class="grid-title">
+                            WP PHP Version Check
+                        </div>
+                        <img src="./img/jasmine-test-runner.png" loading="lazy" />
+                    </div>
+
+                </div>
+            </section>
+            <div class="to-skills-lane">
+                <a class="scroll-down to-skills" href="#skills">
+                    <span>My Skills</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
+                </a>
+            </div>
+        </article>
+
+        <article id="skills">
+            <header>
+                <h2 class="title">Skills</h2>
+            </header>
+            <section>
+                <p class="skills-intro">Full-stack and platform engineer with nearly 11 years of experience across WordPress products, billing and provisioning systems, Angular applications, and the APIs and infrastructure behind them.</p>
+                <!-- Logos: devicon (MIT), simple-icons (CC0), gilbarbara/logos (CC0), and the projects' own sites. -->
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Languages</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/php.svg" alt="" loading="lazy">PHP</li>
+                            <li><img src="./img/skills/javascript.svg" alt="" loading="lazy">JavaScript</li>
+                            <li><img src="./img/skills/typescript.svg" alt="" loading="lazy">TypeScript</li>
+                            <li><img src="./img/skills/html5.svg" alt="" loading="lazy">HTML</li>
+                            <li><img src="./img/skills/css3.svg" alt="" loading="lazy">CSS</li>
+                            <li><img src="./img/skills/sass.svg" alt="" loading="lazy">Sass</li>
+                            <li><img src="./img/skills/python.svg" alt="" loading="lazy">Python</li>
+                            <li><img src="./img/skills/java.svg" alt="" loading="lazy">Java</li>
+                            <li><img src="./img/skills/rust.svg" alt="" loading="lazy">Rust</li>
+                            <li><img src="./img/skills/go.svg" alt="" loading="lazy">Go</li>
+                            <li><img src="./img/skills/sql.svg" alt="" loading="lazy">SQL</li>
+                            <li><img src="./img/skills/bash.svg" alt="" loading="lazy">Bash</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Shipped PHP, JavaScript and TypeScript across WordPress products, APIs and Angular apps since 2016.</li>
+                            <li>Moved Angular and Node.js codebases to current toolchains, including TypeScript 6.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Backend</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/laravel.svg" alt="" loading="lazy">Laravel</li>
+                            <li><img src="./img/skills/nestjs.svg" alt="" loading="lazy">NestJS</li>
+                            <li><img src="./img/skills/nodejs.svg" alt="" loading="lazy">Node.js</li>
+                            <li><img src="./img/skills/zend.svg" alt="" loading="lazy">Zend Framework</li>
+                            <li><img src="./img/skills/openapi.svg" alt="" loading="lazy">REST / OpenAPI</li>
+                            <li><img src="./img/skills/fastapi.svg" alt="" loading="lazy">FastAPI</li>
+                            <li><img src="./img/skills/sqlalchemy.svg" alt="" loading="lazy">SQLAlchemy</li>
+                            <li><img src="./img/skills/laminas.svg" alt="" loading="lazy">Laminas</li>
+                            <li><img src="./img/skills/strapi.svg" alt="" loading="lazy">Strapi</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Upgraded NestJS services from version 10 to 12, with tests locking in behavior first.</li>
+                            <li>Added OpenAPI specs and automated checks across the Laravel, NestJS and Python APIs.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Frontend</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/angular.svg" alt="" loading="lazy">Angular</li>
+                            <li><img src="./img/skills/analogjs.svg" alt="" loading="lazy">AnalogJS</li>
+                            <li><img src="./img/skills/react.svg" alt="" loading="lazy">React</li>
+                            <li><img src="./img/skills/nextjs.svg" alt="" loading="lazy">NextJS</li>
+                            <li><img src="./img/skills/vuejs.svg" alt="" loading="lazy">Vue</li>
+                            <li><img src="./img/skills/svelte.svg" alt="" loading="lazy">Svelte</li>
+                            <li><img src="./img/skills/rxjs.svg" alt="" loading="lazy">RxJS</li>
+                            <li><img src="./img/skills/tailwindcss.svg" alt="" loading="lazy">Tailwind</li>
+                            <li><img src="./img/skills/storybook.svg" alt="" loading="lazy">Storybook</li>
+                            <li><img src="./img/skills/nx.svg" alt="" loading="lazy">Nx</li>
+                            <li><img src="./img/skills/webpack.svg" alt="" loading="lazy">Webpack</li>
+                            <li><img src="./img/skills/vitejs.svg" alt="" loading="lazy">Vite</li>
+                            <li><img src="./img/skills/jquery.svg" alt="" loading="lazy">jQuery</li>
+                            <li><img src="./img/skills/bootstrap.svg" alt="" loading="lazy">Bootstrap</li>
+                            <li><img src="./img/skills/grapesjs.svg" alt="" loading="lazy">GrapesJS</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Rebuilt customer portal checkout, billing, team and support screens in a new app, now on Angular 23.</li>
+                            <li>Built visual page editing with GrapesJS and Strapi for a marketing site migration.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>WordPress</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/wordpress.svg" alt="" loading="lazy">Themes &amp; plugins</li>
+                            <li><img src="./img/skills/boldgrid.svg" alt="" loading="lazy">Theme Framework</li>
+                            <li><img src="./img/skills/crio.svg" alt="" loading="lazy">Crio</li>
+                            <li><img src="./img/skills/woocommerce.svg" alt="" loading="lazy">WooCommerce</li>
+                            <li><img src="./img/skills/boldgrid.svg" alt="" loading="lazy">Total Upkeep</li>
+                            <li><img src="./img/skills/wordpress.svg" alt="" loading="lazy">W3 Total Cache</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Developed the BoldGrid Theme Framework, behind Crio, Prime and more than 25 child themes.</li>
+                            <li>Built BoldGrid SEO's content analysis, and prepared Central Connect for release on WordPress.org.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Databases</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/mysql.svg" alt="" loading="lazy">MySQL</li>
+                            <li><img src="./img/skills/mariadb.svg" alt="" loading="lazy">MariaDB</li>
+                            <li><img src="./img/skills/mongodb.svg" alt="" loading="lazy">MongoDB</li>
+                            <li><img src="./img/skills/redis.svg" alt="" loading="lazy">Redis</li>
+                            <li><img src="./img/skills/postgresql.svg" alt="" loading="lazy">PostgreSQL</li>
+                            <li><img src="./img/skills/timescale.svg" alt="" loading="lazy">TimescaleDB</li>
+                            <li><img src="./img/skills/neo4j.svg" alt="" loading="lazy">Neo4j</li>
+                            <li><img src="./img/skills/sqlite.svg" alt="" loading="lazy">SQLite</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Wrote catch-up migrations for MySQL tables missing from a legacy setup.</li>
+                            <li>Set up TimescaleDB, Redis and migrations for an AI telemetry service.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Payments</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/recurly.svg" alt="" loading="lazy">Recurly</li>
+                            <li><img src="./img/skills/paypal.svg" alt="" loading="lazy">PayPal</li>
+                            <li><img src="./img/skills/stripe.svg" alt="" loading="lazy">Stripe</li>
+                            <li><img src="./img/skills/tebex.svg" alt="" loading="lazy">Tebex</li>
+                            <li><img src="./img/skills/card.svg" alt="" loading="lazy">Worldpay (Vantiv)</li>
+                            <li><img src="./img/skills/card.svg" alt="" loading="lazy">Litle</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Extended the Recurly integration with subscription currency and add-on details, and rate limited its billing endpoints.</li>
+                            <li>Ported PayPal and Vantiv payments into a new Angular checkout.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Infrastructure</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/docker.svg" alt="" loading="lazy">Docker</li>
+                            <li><img src="./img/skills/kubernetes.svg" alt="" loading="lazy">Kubernetes</li>
+                            <li><img src="./img/skills/helm.svg" alt="" loading="lazy">Helm</li>
+                            <li><img src="./img/skills/nginx.svg" alt="" loading="lazy">Nginx</li>
+                            <li><img src="./img/skills/githubactions.svg" alt="" loading="lazy">GitHub Actions</li>
+                            <li><img src="./img/skills/ansible.svg" alt="" loading="lazy">Ansible</li>
+                            <li><img src="./img/skills/argocd.svg" alt="" loading="lazy">Argo CD</li>
+                            <li><img src="./img/skills/doppler.svg" alt="" loading="lazy">Doppler</li>
+                            <li><img src="./img/skills/openstack.svg" alt="" loading="lazy">OpenStack</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Added health probes, Helm deployments and secret syncing for services on Kubernetes.</li>
+                            <li>Maintained Ansible provisioning for WordPress servers, including monitoring and TLS.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Messaging &amp; Real Time</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/rabbitmq.svg" alt="" loading="lazy">RabbitMQ</li>
+                            <li><img src="./img/skills/grpc.svg" alt="" loading="lazy">gRPC</li>
+                            <li><img src="./img/skills/websocket.svg" alt="" loading="lazy">WebSockets</li>
+                            <li><img src="./img/skills/queue.svg" alt="" loading="lazy">Bull</li>
+                            <li><img src="./img/skills/laravelhorizon.svg" alt="" loading="lazy">Horizon</li>
+                            <li><img src="./img/skills/celery.svg" alt="" loading="lazy">Celery</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Built batch event ingestion with its own Celery queue, rate limits and load shedding.</li>
+                            <li>Added authorization and origin restrictions to WebSocket events.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Security &amp; Auth</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/oauth.svg" alt="" loading="lazy">OAuth 2.0</li>
+                            <li><img src="./img/skills/jwt.svg" alt="" loading="lazy">JWT</li>
+                            <li><img src="./img/skills/shield.svg" alt="" loading="lazy">Vulnerability remediation</li>
+                            <li><img src="./img/skills/openid.svg" alt="" loading="lazy">OpenID Connect</li>
+                            <li><img src="./img/skills/passport.svg" alt="" loading="lazy">Passport</li>
+                            <li><img src="./img/skills/keycloak.svg" alt="" loading="lazy">Keycloak</li>
+                            <li><img src="./img/skills/firebase.svg" alt="" loading="lazy">Firebase Auth</li>
+                            <li><img src="./img/skills/doppler.svg" alt="" loading="lazy">Doppler</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Closed authorization and ownership gaps across cart, catalog, account and Laravel APIs.</li>
+                            <li>Strengthened token handling, CSRF protection, TLS verification and key generation.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Testing</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/phpunit.svg" alt="" loading="lazy">PHPUnit</li>
+                            <li><img src="./img/skills/jest.svg" alt="" loading="lazy">Jest</li>
+                            <li><img src="./img/skills/vitest.svg" alt="" loading="lazy">Vitest</li>
+                            <li><img src="./img/skills/playwright.svg" alt="" loading="lazy">Playwright</li>
+                            <li><img src="./img/skills/pytest.svg" alt="" loading="lazy">pytest</li>
+                            <li><img src="./img/skills/schemathesis.svg" alt="" loading="lazy">Schemathesis</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Moved a NestJS test suite from Jest to Vitest.</li>
+                            <li>Added checks that stop test coverage from slipping across NestJS, Laravel and Python apps.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>AI Tooling</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/cursor.svg" alt="" loading="lazy">Agent skills, rules &amp; hooks</li>
+                            <li><img src="./img/skills/modelcontextprotocol.svg" alt="" loading="lazy">MCP</li>
+                            <li><img src="./img/skills/opentelemetry.svg" alt="" loading="lazy">AI telemetry</li>
+                            <li><img src="./img/skills/neo4j.svg" alt="" loading="lazy">Agent memory</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Built agent skills for ticket creation, epic implementation and security fixes, with training material.</li>
+                            <li>Created a telemetry dashboard to measure agent usage, and a shared agent memory service.</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Integrations</h3>
+                        <ul class="tech">
+                            <li><img src="./img/skills/hubspot.svg" alt="" loading="lazy">HubSpot</li>
+                            <li><img src="./img/skills/intercom.svg" alt="" loading="lazy">Intercom</li>
+                            <li><img src="./img/skills/zendesk.svg" alt="" loading="lazy">Zendesk</li>
+                            <li><img src="./img/skills/cpanel.svg" alt="" loading="lazy">cPanel</li>
+                            <li><img src="./img/skills/slack.svg" alt="" loading="lazy">Slack</li>
+                            <li><img src="./img/skills/jira.svg" alt="" loading="lazy">Jira</li>
+                        </ul>
+                        <ul class="wins">
+                            <li>Extended Python services for cPanel and source control integrations.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
         </article>
     </main>
+    <script src="./scripts/isotope.pkgd.min.js"></script>
+    <script src="./scripts/imagesloaded.pkgd.min.js"></script>
     <script src="./global.js"></script>
+    <script src="./home.js"></script>
 </body>
+</html>

@@ -365,7 +365,7 @@ header {
 nav {
 	top: 0;
 	right: 0;
-	z-index: 1;
+	z-index: 10; /* above all page content */
 	width: 100%;
 	position: fixed;
 	font-size: 18px;

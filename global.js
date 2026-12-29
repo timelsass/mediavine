@@ -13,6 +13,26 @@
 	if ( menu !== null ) {
 		toggle.addEventListener( 'click', toggleToggle, false );
 		toggle.addEventListener( 'click', toggleMenu, false );
+
+		// Clicking anywhere outside the menu closes it. This listens on main, not
+		// document, because iOS doesn't send plain taps that far up.
+		var page = document.getElementById( 'main' );
+		if ( page !== null ) {
+			page.addEventListener( 'click', function() {
+				if ( menu.classList.contains( 'active' ) ) {
+					toggleToggle();
+					toggleMenu();
+				}
+			}, true );
+		}
+
+		// Links to a section on the same page don't reload it, so close the menu.
+		menu.addEventListener( 'click', function( event ) {
+			if ( menu.classList.contains( 'active' ) && event.target.closest( 'a[href^="#"]' ) ) {
+				toggleToggle();
+				toggleMenu();
+			}
+		} );
 	}
 
 	var $el = document.querySelector( '.resizable' );
