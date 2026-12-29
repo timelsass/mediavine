@@ -57,6 +57,7 @@ nav .menu li a::before,
     font-family: inherit;
 }
 .title {
+    margin: 1rem 0;
     position: sticky;
     letter-spacing: -1px;
     pointer-events: none;
@@ -91,6 +92,7 @@ section {
         bottom: auto;
     }
     .title {
+        margin: 0; /* lies flat along the top here, clear of the content */
         position: absolute;
     }
     #portfolio,
@@ -347,7 +349,7 @@ section {
    ends above the arrow and the arrow's starts below the title, so they push each
    other along at the ends of the section instead of overlapping. */
 #portfolio > header {
-    bottom: 110px;
+    bottom: 80px;
 }
 .to-skills-lane {
     display: flex;
