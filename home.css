@@ -496,6 +496,7 @@ section {
 }
 .grid-lightbox-container img {
     width: 300px;
+    height: auto; /* keep proportions, overriding the height attribute */
 }
 
 /* play badge on video tiles */
